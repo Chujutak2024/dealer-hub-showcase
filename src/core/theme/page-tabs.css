@@ -1,0 +1,8 @@
+/* Las vistas por ruta conservan la densidad visual de las pestañas de Ventas. */
+.crm-page-tabs { display:flex; align-items:stretch; gap:8px; padding:0 var(--crm-gutter); background:var(--crm-white); border-bottom:1px solid var(--crm-line); overflow-x:auto; }
+.crm-page-tab { display:flex; flex:none; align-items:center; justify-content:center; min-height:36px; padding:0 16px; border:0; border-bottom:3px solid transparent; background:transparent; color:var(--crm-muted); font-family:var(--font-inter); font-size:14px; line-height:20px; font-weight:500; white-space:nowrap; text-decoration:none; cursor:pointer; transition:color .15s ease, border-color .15s ease; }
+.crm-page-tab:hover:not(:disabled) { color:var(--crm-ink); }
+.crm-page-tab.is-active { color:var(--crm-blue); border-bottom-color:var(--crm-blue); font-weight:600; }
+.crm-page-tab:is(:hover,:active) { background:transparent; }
+.crm-page-tab:disabled { opacity:.5; cursor:not-allowed; }
+@media(max-width:640px) { .crm-page-tab { min-height:34px; padding-inline:10px; font-size:12px; } }

@@ -1,0 +1,14 @@
+/* Shared opt-in for long working tables. Pointer feedback is immediate:
+   no trailing cell shadows, layout motion or per-row React updates. */
+.crm-row-interactions {
+  --crm-row-hover:#f2f7fd;
+  --crm-row-selected:var(--crm-selected);
+  --crm-row-selected-hover:#dceeff;
+}
+.crm-row-interactions tbody > tr > :is(td,th) { transition:none; }
+.crm-row-interactions tbody > tr.is-selected > :is(td,th) { background-color:var(--crm-row-selected); }
+@media (hover:hover) and (pointer:fine) {
+  .crm-row-interactions tbody > tr:hover > :is(td,th) { background-color:var(--crm-row-hover); }
+  .crm-row-interactions tbody > tr.is-selected:hover > :is(td,th) { background-color:var(--crm-row-selected-hover); }
+}
+/* Focus/edit frames and the fixed-column divider remain owned by their components. */

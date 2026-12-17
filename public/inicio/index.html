@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dealer Hub | Tu equipo conectado. Cada venta bajo control.</title>
+  <meta name="description" content="Dealer Hub — Showcase público de un CRM operativo para equipos comerciales de telecomunicaciones y call center.">
+  <meta name="theme-color" content="#0073EA">
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <svg class="icon-definitions" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <defs>
+      <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+      <symbol id="i-check-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m7 12 3 3 7-7"/></symbol>
+      <symbol id="i-orders" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V2h6v2M9 9h6M9 13h6M9 17h4"/></symbol>
+      <symbol id="i-team" viewBox="0 0 24 24"><circle cx="9" cy="7" r="3"/><path d="M3 21v-3a6 6 0 0 1 12 0v3M17 4a3 3 0 0 1 0 6M18 14a5 5 0 0 1 3 4v3"/></symbol>
+      <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 3v17h17M8 15l4-5 4 2 5-7"/></symbol>
+      <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6"/><path d="m15 15 6 6"/></symbol>
+      <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></symbol>
+      <symbol id="i-headset" viewBox="0 0 24 24"><path d="M3 14v-3a9 9 0 0 1 18 0v3M21 16v2a3 3 0 0 1-3 3h-3"/><rect x="2" y="11" width="4" height="7" rx="2"/><rect x="18" y="11" width="4" height="7" rx="2"/></symbol>
+      <symbol id="i-spark" viewBox="0 0 24 24"><path d="m12 3 2.5 6.5L21 12l-6.5 2.5L12 21l-2.5-6.5L3 12l6.5-2.5z"/></symbol>
+      <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></symbol>
+      <symbol id="i-x" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+      <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></symbol>
+    </defs>
+  </svg>
+  <a class="skip-link" href="#contenido">Ir al contenido</a>
+  <header class="site-header container">
+    <a class="brand" href="#inicio" aria-label="Dealer Hub, inicio"><span class="brand-mark">DH</span><span class="brand-text">dealer<span>hub</span><small>Public Showcase</small></span></a>
+    <div class="header-right">
+      <span class="stage-label"><span class="stage-dot"></span> Demo interactiva local</span>
+      <a class="button-primary" href="/dashboard" target="_top" style="padding:10px 16px;font-size:14px;">Abrir CRM Demo<svg class="icon"><use href="#i-arrow"/></svg></a>
+    </div>
+  </header>
+
+  <main id="contenido">
+    <section class="hero container" id="inicio" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="eyebrow-line"></span> CRM para telecomunicaciones y call center</p>
+        <h1 id="hero-title">Tu equipo conectado.<br> Cada venta <span>bajo control.</span></h1>
+        <p class="hero-description"><strong>Dealer Hub</strong> reúne ventas, seguimiento operativo de portabilidad y métricas comerciales en un mismo espacio. Menos hojas sueltas. Más claridad para tu equipo.</p>
+        <ul class="hero-checks"><li><svg class="icon"><use href="#i-check"/></svg> Cada orden de portabilidad, con contexto</li><li><svg class="icon"><use href="#i-check"/></svg> Asesores y equipos alineados</li><li><svg class="icon"><use href="#i-check"/></svg> Dashboard y reportes para decidir</li></ul>
+        <a class="button-primary mobile-hero-cta" href="/dashboard" target="_top">Abrir CRM Demo<svg class="icon"><use href="#i-arrow"/></svg></a>
+        <div class="hero-origin"><span class="origin-icon"><svg class="icon"><use href="#i-headset"/></svg></span><p><strong>Diseñado desde la operación real.</strong><br>Pensado para equipos comerciales de telecomunicaciones y call center.</p></div>
+      </div>
+      <aside class="demo-card" id="demo" aria-labelledby="demo-title">
+        <span class="form-kicker">Showcase público</span>
+        <h2 id="demo-title">Explora el CRM<br> sin credenciales.</h2>
+        <p>Esta demostración ejecuta el frontend real de Dealer Hub con datos ficticios en memoria, sin conexión a backend ni servicios privados.</p>
+        <div style="display:grid;gap:12px;margin-top:16px;">
+          <a class="button-primary" href="/dashboard" target="_top" style="justify-content:center;">Ir al Dashboard de métricas<svg class="icon"><use href="#i-arrow"/></svg></a>
+          <a class="button-primary" href="/ventas" target="_top" style="justify-content:center;background:#1f2937;">Abrir Seguimiento de Portabilidad<svg class="icon"><use href="#i-arrow"/></svg></a>
+        </div>
+        <p class="form-note" style="margin-top:16px;">Incluye filtros, búsqueda, agrupación, detalle de orden y registro local de nuevas órdenes de portabilidad.</p>
+        <p class="form-privacy">Usuario demo precargado automáticamente. <button type="button" class="text-button" data-dialog="privacy-dialog">Alcance del showcase</button></p>
+      </aside>
+    </section>
+
+    <section class="product-section container" aria-labelledby="product-title">
+      <div class="section-intro"><div><p class="eyebrow">Tu operación, a simple vista</p><h2 id="product-title">De la primera orden<br> a la visión de tu equipo.</h2></div></div>
+      <div class="product-tabs" role="tablist" aria-label="Vistas ilustrativas de Dealer Hub">
+        <button id="tab-tracking" type="button" role="tab" aria-selected="true" aria-controls="preview-tracking" tabindex="0"><svg class="icon"><use href="#i-orders"/></svg>Seguimiento</button>
+        <button id="tab-reports" type="button" role="tab" aria-selected="false" aria-controls="preview-reports" tabindex="-1"><svg class="icon"><use href="#i-chart"/></svg>Dashboard</button>
+        <button id="tab-teams" type="button" role="tab" aria-selected="false" aria-controls="preview-teams" tabindex="-1"><svg class="icon"><use href="#i-team"/></svg>Productividad <span class="tab-future">Privado</span></button>
+      </div>
+      <div class="product-window">
+        <div class="window-bar"><div class="window-dots" aria-hidden="true"><span></span><span></span><span></span></div><span><svg class="icon"><use href="#i-lock"/></svg> dealer-hub / espacio de ventas</span><span class="example-label">Datos ficticios</span></div>
+        <div class="workspace">
+          <div class="workspace-sidebar" aria-hidden="true"><span class="mini-mark">DH</span><svg class="icon"><use href="#i-grid"/></svg><span class="workspace-active"><svg class="icon"><use href="#i-orders"/></svg></span><svg class="icon"><use href="#i-team"/></svg><svg class="icon"><use href="#i-chart"/></svg><span class="sidebar-avatar">DA</span></div>
+          <div class="workspace-content">
+            <section id="preview-tracking" class="preview-panel" role="tabpanel" aria-labelledby="tab-tracking" tabindex="0">
+              <div class="preview-title"><div><small>Espacio de ventas</small><h3>Seguimiento · Portabilidad</h3></div></div>
+              <div class="preview-toolbar"><span><svg class="icon"><use href="#i-search"/></svg>Buscar una orden…</span><span>Periodo⌄</span><span>Asesor⌄</span><span>Filtros⌄</span></div>
+              <div class="preview-kpis">
+                <div><span class="kpi-icon blue"><img class="native-icon" src="./icons/created.svg" width="28" height="28" loading="lazy" decoding="async" alt=""></span><p><strong>12</strong><span>Orden Creada</span></p></div>
+                <div><span class="kpi-icon gray"><img class="native-icon" src="./icons/pending.svg" width="28" height="28" loading="lazy" decoding="async" alt=""></span><p><strong>24</strong><span>Pendiente</span></p></div>
+                <div><span class="kpi-icon orange"><img class="native-icon" src="./icons/delivery.svg" width="28" height="28" loading="lazy" decoding="async" alt=""></span><p><strong>30</strong><span>En Camino</span></p></div>
+                <div><span class="kpi-icon green"><img class="native-icon" src="./icons/active.svg" width="28" height="28" loading="lazy" decoding="async" alt=""></span><p><strong>42</strong><span>Orden Activada</span></p></div>
+                <div><span class="kpi-icon red"><img class="native-icon" src="./icons/cancelled.svg" width="28" height="28" loading="lazy" decoding="async" alt=""></span><p><strong>12</strong><span>Orden Cancelada</span></p></div>
+              </div>
+              <div class="preview-table-scroll" role="region" aria-label="Tabla ilustrativa de seguimiento" tabindex="0"><table class="preview-table"><thead><tr><th>Fecha</th><th>Asesor</th><th>N.º de orden</th><th>Estado</th><th>Seguimiento</th><th>Plan</th></tr></thead><tbody>
+                <tr><td>04 oct <small>09:20</small></td><td><span class="table-avatar">A1</span>Asesor 01</td><td class="order-number">DH-001</td><td><span class="state state-orange">En Camino</span></td><td>Coordinar entrega con el cliente</td><td>Plan Control</td></tr>
+                <tr><td>04 oct <small>09:05</small></td><td><span class="table-avatar">A2</span>Asesor 02</td><td class="order-number">DH-002</td><td><span class="state state-green">Orden Activada</span></td><td>Activación confirmada</td><td>Plan Postpago</td></tr>
+                <tr><td>03 oct <small>16:40</small></td><td><span class="table-avatar">A3</span>Asesor 03</td><td class="order-number">DH-003</td><td><span class="state state-gray">Pendiente</span></td><td>Revisar los datos de la orden</td><td>Plan Control</td></tr>
+                <tr><td>03 oct <small>15:15</small></td><td><span class="table-avatar">A1</span>Asesor 01</td><td class="order-number">DH-004</td><td><span class="state state-blue">Orden Creada</span></td><td>Nueva orden registrada</td><td>Plan Ilimitado</td></tr>
+              </tbody></table></div>
+            </section>
+            <section id="preview-reports" class="preview-panel" role="tabpanel" aria-labelledby="tab-reports" tabindex="0" hidden>
+              <div class="preview-title"><div><small>Espacio de ventas</small><h3>Dashboard de ventas</h3></div></div>
+              <div class="report-kpis">
+                <div><span class="kpi-icon orange"><svg class="icon"><use href="#i-orders"/></svg></span><p><span>Total registradas</span><strong>120</strong><small>En el periodo</small></p></div>
+                <div><span class="kpi-icon blue"><svg class="icon"><use href="#i-clock"/></svg></span><p><span>Pendientes</span><strong>24</strong><small>Estado actual</small></p></div>
+                <div><span class="kpi-icon green"><svg class="icon"><use href="#i-check-circle"/></svg></span><p><span>Activadas</span><strong>42</strong><small>35% del total</small></p></div>
+                <div><span class="kpi-icon red"><img class="native-icon" src="./icons/cancelled.svg" width="28" height="28" loading="lazy" decoding="async" alt=""></span><p><span>Canceladas</span><strong>12</strong><small>Estado actual</small></p></div>
+              </div>
+              <div class="chart-grid"><div class="line-chart-card"><h4>Ventas registradas por día</h4><svg viewBox="0 0 480 210" role="img" aria-label="Gráfico ilustrativo de órdenes registradas durante una semana"><g class="chart-grid-lines"><path d="M25 35h430M25 90h430M25 145h430"/></g><path class="chart-area" d="M25 112 97 67 169 78 241 35 313 90 385 57 455 101V165H25Z"/><path class="chart-line" d="M25 112 97 67 169 78 241 35 313 90 385 57 455 101"/><g class="chart-points"><circle cx="25" cy="112" r="4"/><circle cx="97" cy="67" r="4"/><circle cx="169" cy="78" r="4"/><circle cx="241" cy="35" r="4"/><circle cx="313" cy="90" r="4"/><circle cx="385" cy="57" r="4"/><circle cx="455" cy="101" r="4"/></g><g class="chart-dates"><text x="25" y="198">01</text><text x="97" y="198">02</text><text x="169" y="198">03</text><text x="241" y="198">04</text><text x="313" y="198">05</text><text x="385" y="198">06</text><text x="455" y="198">07</text></g></svg></div><div class="donut-card"><h4>Estado actual de las ventas</h4><div class="donut-layout"><div class="donut" role="img" aria-label="120 órdenes de ejemplo: 12 creadas, 24 pendientes, 30 en camino, 42 activadas y 12 canceladas"><div><small>Total</small><strong>120</strong></div></div><ul class="chart-legend"><li><span class="dot dot-blue"></span>Orden Creada<strong>12</strong></li><li><span class="dot dot-gray"></span>Pendiente<strong>24</strong></li><li><span class="dot dot-orange"></span>En Camino<strong>30</strong></li><li><span class="dot dot-green"></span>Orden Activada<strong>42</strong></li><li><span class="dot dot-red"></span>Orden Cancelada<strong>12</strong></li></ul></div></div></div>
+            </section>
+            <section id="preview-teams" class="preview-panel" role="tabpanel" aria-labelledby="tab-teams" tabindex="0" hidden>
+              <div class="preview-title"><div><small>Sistema completo · Privado</small><h3>Productividad por equipo</h3></div></div>
+              <div class="team-preview-heading"><span class="dot dot-blue"></span><strong>Equipo 01</strong><span>Semana ilustrativa</span></div>
+              <div class="preview-table-scroll" role="region" aria-label="Tabla ilustrativa de productividad" tabindex="0"><table class="preview-table productivity-table"><thead><tr><th>Asesor</th><th>Semana 1</th><th>Semana 2</th><th>Ventas activas</th><th>Avance de meta</th></tr></thead><tbody>
+                <tr><td><span class="table-avatar">A1</span>Asesor 01</td><td><span class="state state-green">Meta alcanzada</span></td><td><span class="state state-orange">En curso</span></td><td>38</td><td><progress max="100" value="95" aria-label="Asesor 01: avance ilustrativo 95%"></progress>95%</td></tr>
+                <tr><td><span class="table-avatar">A2</span>Asesor 02</td><td><span class="state state-green">Meta alcanzada</span></td><td><span class="state state-orange">En curso</span></td><td>34</td><td><progress max="100" value="85" aria-label="Asesor 02: avance ilustrativo 85%"></progress>85%</td></tr>
+                <tr><td><span class="table-avatar">A3</span>Asesor 03</td><td><span class="state state-red">Por completar</span></td><td><span class="state state-orange">En curso</span></td><td>24</td><td><progress max="100" value="60" aria-label="Asesor 03: avance ilustrativo 60%"></progress>60%</td></tr>
+              </tbody></table></div><div class="team-preview-note"><svg class="icon"><use href="#i-team"/></svg><p>Objetivos y seguimiento por asesor, sin perder la visión del equipo.<small>Disponible en la versión privada de Dealer Hub.</small></p></div>
+            </section>
+          </div>
+        </div>
+      </div>
+      <p class="preview-caption">Vista ilustrativa · Usa el botón superior para probar la versión interactiva con mocks locales.</p>
+    </section>
+
+    <section class="benefits container section-space" aria-labelledby="benefits-title">
+      <div class="section-intro"><div><p class="eyebrow">Pensado para tu operación</p><h2 id="benefits-title">Menos piezas sueltas.<br> Más equipo.</h2></div></div>
+      <div class="benefit-grid">
+        <article data-reveal><span class="feature-icon blue"><svg class="icon"><use href="#i-orders"/></svg></span><h3>Que ninguna venta<br> pierda su contexto.</h3><p>Cliente, orden, estado y próximo paso. Todo junto para saber qué sigue y quién lo lleva.</p><span class="feature-tag">Seguimiento comercial</span></article>
+        <article data-reveal><span class="feature-icon green"><svg class="icon"><use href="#i-team"/></svg></span><h3>Un equipo alineado,<br> de asesor a supervisor.</h3><p>Equipos y responsables con una visión compartida del avance y la cartera.</p><span class="feature-tag">Equipos y control</span></article>
+        <article data-reveal><span class="feature-icon orange"><svg class="icon"><use href="#i-chart"/></svg></span><h3>Ver el panorama.<br> Decidir con contexto.</h3><p>Métricas por periodo, asesor y estado para identificar activaciones y pendientes.</p><span class="feature-tag">Dashboard de ventas</span></article>
+      </div>
+      <div class="workflow-block"><p class="eyebrow">Una operación conectada</p>
+        <div id="operation-flow">
+          <ol class="workflow-list" aria-label="Cliente, venta, seguimiento y reporte">
+            <li class="workflow-step"><div class="workflow-chip"><svg class="icon" aria-hidden="true"><use href="#i-team"/></svg>Cliente</div><svg class="workflow-arrow" viewBox="0 0 40 24" aria-hidden="true"><path d="M3 12h32M28 5l7 7-7 7"/></svg></li>
+            <li class="workflow-step"><div class="workflow-chip"><svg class="icon" aria-hidden="true"><use href="#i-orders"/></svg>Venta</div><svg class="workflow-arrow" viewBox="0 0 40 24" aria-hidden="true"><path d="M3 12h32M28 5l7 7-7 7"/></svg></li>
+            <li class="workflow-step"><div class="workflow-chip"><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg>Seguimiento</div><svg class="workflow-arrow" viewBox="0 0 40 24" aria-hidden="true"><path d="M3 12h32M28 5l7 7-7 7"/></svg></li>
+            <li class="workflow-step"><div class="workflow-chip"><svg class="icon" aria-hidden="true"><use href="#i-chart"/></svg>Dashboard</div></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section class="roadmap container section-space" aria-labelledby="roadmap-title">
+      <div class="section-intro"><div><p class="eyebrow">Arquitectura y evolución</p><h2 id="roadmap-title">Construido por módulos.<br> Preparado para escalar.</h2></div><p>Este repositorio público muestra una porción acotada del frontend con datos simulados.</p></div>
+      <ol class="roadmap-grid">
+        <li><div class="roadmap-top"><span>01</span><span class="roadmap-badge current">En este showcase</span></div><h3>Inicio, Dashboard y Portabilidad</h3><p>Landing pública, tablero de métricas de seguimiento y flujo interactivo de órdenes de portabilidad ejecutándose 100% con mocks locales.</p></li>
+        <li><div class="roadmap-top"><span>02</span><span class="roadmap-badge building">Sistema privado</span></div><h3>CRM completo</h3><p>Backend en Spring Boot + PostgreSQL, cobranzas, personal, OJT, cobertura, bonos y políticas comerciales permanecen en el repositorio propietario.</p></li>
+        <li><div class="roadmap-top"><span>03</span><span class="roadmap-badge planned">Propuesta futura</span></div><h3>Asistencia con IA y MCP</h3><p>Integración planificada de agentes especializados (frontend, backend, QA y orquestación) para asistir el desarrollo y mantenimiento.</p></li>
+      </ol>
+      <p class="roadmap-note"><svg class="icon"><use href="#i-spark"/></svg>La arquitectura multiagente con IA es una propuesta futura y no una funcionalidad implementada en esta demo.</p>
+    </section>
+
+    <section class="closing-cta container" aria-labelledby="closing-title">
+      <div><p class="eyebrow">Prueba la interfaz en vivo</p><h2 id="closing-title">Explora el Dashboard y<br> el flujo de Portabilidad.</h2></div>
+      <a class="button-primary" href="/ventas" target="_top">Entrar a Portabilidad<svg class="icon"><use href="#i-arrow"/></svg></a>
+    </section>
+  </main>
+
+  <footer class="site-footer container">
+    <div><a class="brand footer-brand" href="#inicio" aria-label="Volver al inicio"><span class="brand-mark">DH</span><span class="brand-text">dealer<span>hub</span></span></a><p>Public Frontend Showcase · Proprietary core remains private.</p></div>
+    <div class="footer-contact"><span>© 2026 Dealer Hub</span><button type="button" class="text-button" data-dialog="privacy-dialog">Acerca del showcase</button></div>
+  </footer>
+  <dialog id="privacy-dialog" aria-labelledby="privacy-title">
+    <div class="dialog-heading"><h2 id="privacy-title">Acerca de este showcase</h2><button class="icon-button" type="button" data-close-dialog aria-label="Cerrar"><svg class="icon"><use href="#i-x"/></svg></button></div>
+    <p>Esta aplicación es una demostración pública y limitada del frontend de Dealer Hub.</p>
+    <p>Todos los registros, asesores, planes y métricas son datos ficticios almacenados localmente en el navegador. No existe conexión a servidores privados, bases de datos ni servicios de autenticación reales.</p>
+  </dialog>
+</body>
+</html>

@@ -1,0 +1,23 @@
+/* Keep the table's accessible name without printing a second page title. */
+.crm-data-table > .crm-table-caption { position:absolute; width:1px; height:1px; padding:0; margin:-1px; border:0; overflow:hidden; clip:rect(0,0,0,0); clip-path:inset(50%); white-space:nowrap; }
+.crm-shared-column-heading { font-size:12px; line-height:18px; font-weight:400; }
+.crm-column-label-group { display:flex; align-items:center; justify-content:center; gap:4px; min-width:0; flex:1; padding-inline:24px; }
+.crm-column-heading.crm-shared-column-heading .crm-column-label-group > .crm-column-title { flex:0 1 auto; width:auto; padding:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.crm-column-label-group > .crm-tooltip-anchor { flex:none; width:20px; }
+.crm-data-table.crm-data-table thead th.crm-shared-column-header { position:relative; color:var(--crm-muted); background:var(--crm-white); font-size:12px; font-weight:400; }
+.crm-data-table.crm-data-table thead th.crm-shared-column-header:is(:hover,:focus-within,[data-filtered]) { color:var(--crm-blue-ink); background:var(--crm-selected); }
+.crm-shared-column-heading.crm-column-heading .crm-column-sort { position:absolute; left:50%; top:0; width:1px; height:1px; padding:0; border:0; clip-path:inset(50%); overflow:hidden; }
+.crm-shared-column-header:is(:hover,:focus-within) .crm-column-sort,.crm-shared-column-heading .crm-column-sort.is-sorted { opacity:1; pointer-events:auto; }
+.crm-shared-column-header:is(:hover,:focus-within) .crm-column-trigger,.crm-shared-column-heading .crm-column-trigger[data-filtered] { opacity:1; }
+.crm-shared-column-heading .crm-column-trigger { transition:none; }
+.crm-shared-column-header[draggable="true"] { cursor:grab; }
+.crm-shared-column-header[data-dragging="true"] { opacity:.55; }
+.crm-shared-column-header[data-drop-side="left"] { box-shadow:inset 3px 0 var(--crm-blue); }
+.crm-shared-column-header[data-drop-side="right"] { box-shadow:inset -3px 0 var(--crm-blue); }
+@media(pointer:coarse) { .crm-shared-column-header .crm-column-sort,.crm-shared-column-header .crm-column-trigger { opacity:1; pointer-events:auto; } }
+
+/* The visual sorting control lives outside the scroller; no extra table row,
+   padding, or sticky offset is needed to make room for its upper half. */
+.crm-floating-column-sort { position:fixed; transform:translate(-50%,-50%); z-index:45; display:grid; place-items:center; width:20px; height:20px; padding:0; border:0; border-radius:50%; background:var(--crm-blue,#0073ea); color:#fff; cursor:pointer; }
+.crm-floating-column-sort:hover { background:var(--crm-blue-hover,#0060c4); }
+.crm-floating-column-sort[data-keyboard-focus] { outline:2px solid var(--crm-focus,#0073ea); outline-offset:2px; }

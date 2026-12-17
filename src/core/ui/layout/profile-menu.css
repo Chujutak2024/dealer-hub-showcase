@@ -1,0 +1,18 @@
+.crm-rail-account{margin-top:auto;flex:none;display:flex;justify-content:center;width:100%;padding-top:10px}
+.crm-rail-account .crm-rail-profile{margin-top:0;padding:4px;border:0;border-radius:8px;background:transparent;cursor:pointer}
+.crm-account-avatar{width:34px;height:34px;border-radius:50%;background:var(--crm-nav-selected);color:var(--crm-blue-ink);border:1px solid color-mix(in srgb,var(--crm-blue) 22%,var(--crm-white));font-family:var(--font-inter);font-size:12px;line-height:16px;font-weight:600}
+.crm-rail-account .crm-rail-profile:is(:hover,[aria-expanded=true],.is-active){background:var(--crm-nav-selected)}
+
+/* Steam-inspired mini-profile card */
+.crm-account-popover.crm-popover{padding:0;gap:0;overflow:hidden;border-radius:12px}
+.crm-account-banner{display:flex;align-items:center;gap:12px;padding:14px 16px;background:linear-gradient(135deg,color-mix(in srgb,var(--crm-blue) 16%,var(--crm-white)),color-mix(in srgb,var(--crm-blue) 5%,var(--crm-bg)));border-bottom:1px solid color-mix(in srgb,var(--crm-blue) 14%,var(--crm-line))}
+.crm-account-frame{position:relative;flex:none;padding:2px;border-radius:12px;background:linear-gradient(135deg,var(--crm-blue),color-mix(in srgb,var(--crm-blue) 45%,var(--crm-white)));box-shadow:0 4px 12px color-mix(in srgb,var(--crm-blue) 22%,transparent)}
+.crm-account-card-avatar{width:48px;height:48px;border-radius:10px;background:var(--crm-white);color:var(--crm-blue-ink);font-family:var(--font-inter);font-size:15px;line-height:20px;font-weight:700;display:block}
+.crm-account-online-dot{position:absolute;right:-2px;bottom:-2px;width:12px;height:12px;border-radius:50%;background:var(--crm-status-success-bg);border:2px solid var(--crm-white)}
+.crm-account-identity{display:grid;gap:3px;min-width:0}
+.crm-account-identity strong{font-size:14px;line-height:19px;font-weight:700;color:var(--crm-ink);overflow-wrap:anywhere}
+.crm-account-role{font-size:12px;line-height:16px;font-weight:600;color:var(--crm-blue-ink);overflow-wrap:anywhere}
+.crm-account-actions{padding:8px 10px;background:var(--crm-white)}
+.crm-account-actions .crm-button{justify-content:flex-start;display:flex;align-items:center;gap:10px;width:100%;padding:8px 10px;border:0;font-size:13px;line-height:18px;font-weight:600;text-align:left;text-decoration:none;border-radius:var(--crm-control-radius)}
+.crm-account-actions .crm-account-logout{color:var(--crm-status-danger-bg)}
+.crm-account-actions .crm-account-logout:hover{background:color-mix(in srgb,var(--crm-status-danger-bg) 10%,var(--crm-white))}

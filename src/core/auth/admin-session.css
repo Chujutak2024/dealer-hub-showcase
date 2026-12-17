@@ -1,0 +1,14 @@
+.crm-session-status { min-height:100dvh; display:grid; place-items:center; padding:24px; box-sizing:border-box; background:var(--crm-bg); color:var(--crm-ink); }
+.crm-session-panel { width:min(100%,420px); padding:24px; box-sizing:border-box; background:var(--crm-white); border:1px solid var(--crm-line); border-radius:10px; }
+.crm-session-panel h1 { margin:0 0 12px; font-size:20px; line-height:1.4; }
+.crm-session-panel p { margin:0 0 16px; font-size:14px; line-height:1.6; color:var(--crm-muted); }
+.crm-session-panel p:last-child { margin-bottom:0; }
+.crm-auth-brand { display:block; margin-bottom:18px; color:var(--crm-muted); font-size:13px; }
+.crm-auth-form { display:grid; gap:16px; }
+.crm-auth-form .crm-field { display:grid; gap:8px; font-size:14px; }
+.crm-auth-form .crm-input { width:100%; box-sizing:border-box; min-height:44px; }
+.crm-auth-form [role="alert"] { color:var(--crm-ink); border-left:3px solid var(--crm-danger,#dc3545); padding-left:12px; margin:0; }
+.crm-auth-return { display:inline-block; margin-top:20px; color:var(--crm-blue,#006cff); }
+.crm-auth-notice { position:fixed; z-index:1000; top:8px; right:16px; max-width:min(420px,calc(100vw - 32px)); padding:12px; background:var(--crm-white); border:1px solid var(--crm-line); border-radius:8px; }
+
+.crm-session-loading{display:grid;place-items:center;min-height:100dvh;box-sizing:border-box;padding:24px;background:var(--crm-bg);color:var(--crm-ink)}

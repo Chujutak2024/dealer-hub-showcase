@@ -1,0 +1,50 @@
+.crm-skeleton { display:block; flex-shrink:0; max-width:100%; border-radius:5px; background:var(--crm-line,#E6E9EF); animation:crm-skeleton-pulse 2s ease-in-out infinite; }
+.crm-loading-transition { display:grid; align-items:start; min-width:0; }
+.crm-loading-layer { grid-area:1/1; min-width:0; display:flex; flex-direction:column; gap:var(--loading-gap,10px); }
+.crm-loading-layer[inert] { pointer-events:none; }
+.crm-loading-placeholder { display:contents; visibility:hidden; animation:crm-placeholder-reveal 1ms step-end 150ms forwards; }
+@keyframes crm-placeholder-reveal { to { visibility:visible; } }
+@media (prefers-reduced-motion:reduce) { .crm-loading-placeholder { visibility:visible; animation:none; } }
+.registrar-loading-transition { --loading-gap:16px; }
+.crm-filter-loading-transition { --loading-gap:16px; }
+.crm-filter-panel > .crm-filter-loading-transition { flex:1; min-height:0; align-items:stretch; --loading-gap:10px; }
+.crm-filter-panel .crm-loading-layer { min-height:0; height:100%; }
+.crm-filter-panel .crm-filter-section { max-height:100%; overflow-y:auto; }
+.detail-loading-transition { flex:1; min-height:0; overflow:hidden; align-items:stretch; }
+.detail-loading-transition > .crm-loading-layer { min-height:0; height:100%; gap:0; }
+.crm-skeleton.is-circle { border-radius:50%; }
+.sales-skeleton,.sales-skeleton-content { min-width:0; }
+.sales-skeleton-content { display:flex; flex-direction:column; gap:14px; }
+.sales-skeleton-heading { display:flex; align-items:center; justify-content:space-between; gap:12px; min-height:22px; margin-bottom:16px; }
+.sales-skeleton-copy { display:flex; flex-direction:column; gap:8px; min-width:0; }
+.sales-skeleton-table { border:1px solid var(--crm-line); border-radius:6px; background:white; overflow:hidden; }
+.sales-skeleton-row { display:grid; grid-template-columns:repeat(var(--skeleton-columns),minmax(0,1fr)); gap:12px; align-items:center; min-height:42px; padding:8px 14px; border-bottom:1px solid var(--crm-line); }
+.sales-skeleton-table > .sales-skeleton-rows:first-child { background:var(--crm-bg,#F6F7FB); }
+.sales-skeleton-pagination { padding:10px 14px; margin:0; }
+.sales-skeleton-team { margin-top:14px; padding-left:10px; border-left:3px solid var(--crm-line); }
+.sales-skeleton-team > .crm-skeleton { margin-bottom:10px; }
+.sales-skeleton-fields { margin-top:16px; }
+.sales-skeleton-field { display:flex; flex-direction:column; gap:8px; min-width:0; }
+.sales-skeleton-profile { display:flex; gap:16px; align-items:center; margin:18px 0; }
+.sales-skeleton-detail { overflow:visible; }
+.sales-skeleton-detail .sales-skeleton-content { min-height:0; }
+.detail-overlay .sales-skeleton-detail { flex:1; min-height:0; overflow:auto; }
+.detail-overlay .sales-skeleton-detail > .sales-skeleton-content { display:block; }
+.sales-skeleton-detail .sales-skeleton-heading { margin-top:16px; }
+.sales-skeleton-detail > .venta-detail-card { min-height:340px; }
+.sales-skeleton-week { display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:12px; margin-top:20px; }
+.sales-skeleton-week > div { display:flex; flex-direction:column; gap:12px; align-items:center; padding:12px; background:var(--crm-bg,#F6F7FB); border-radius:5px; }
+.sales-skeleton-advisors { display:flex; flex-direction:column; gap:4px; }
+.sales-skeleton-advisors > div { display:flex; align-items:center; gap:12px; min-height:52px; padding:8px 12px; }
+@keyframes crm-skeleton-pulse { 0%,100% { opacity:1; } 50% { opacity:.7; } }
+@media(max-width:700px) {
+  .sales-skeleton-row { gap:8px; padding-inline:10px; }
+  .sales-skeleton-row > .crm-skeleton:nth-child(n+5) { display:none; }
+  .sales-skeleton-row { grid-template-columns:repeat(4,minmax(0,1fr)); }
+  .sales-skeleton-week { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+@media(prefers-reduced-motion:reduce) { .crm-skeleton { animation:none; } }
+.crm-refresh-status { display:inline-flex; align-items:center; gap:6px; white-space:nowrap; color:var(--crm-blue-ink); font-size:11px; line-height:18px; pointer-events:none; visibility:hidden; animation:crm-refresh-reveal 1ms step-end 350ms forwards; }
+.crm-table-refresh-status { position:absolute; inset-block-end:10px; inset-inline-start:50%; transform:translateX(-50%); }
+@keyframes crm-refresh-reveal { to { visibility:visible; } }
+@media(max-width:600px) { .crm-refresh-status-label { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); } }

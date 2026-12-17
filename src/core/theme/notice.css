@@ -1,0 +1,29 @@
+.crm-followup-notice.crm-toast {
+  position:fixed; inset:16px 24px auto auto; z-index:400;
+  display:flex; align-items:center; gap:12px; width:460px; min-height:76px;
+  max-width:calc(100vw - 32px); margin:0; padding:16px;
+  color:var(--crm-ink,#323338); background:var(--crm-white,#fff);
+  border:1px solid var(--crm-border,#e1e5ef); border-radius:10px;
+  box-shadow:0 2px 5px rgb(0 0 0 / .04),0 8px 24px rgb(0 0 0 / .12);
+  pointer-events:auto; box-sizing:border-box; font-family:Inter,'Segoe UI',sans-serif;
+}
+.crm-toast > .crm-toast-icon { flex:none; color:#00ca72; }
+.crm-toast[data-tone="loading"] > .crm-toast-icon { color:#0073ea; }
+.crm-toast[data-tone="error"] > .crm-toast-icon { color:#e2445c; }
+.crm-toast[data-tone="warning"] > .crm-toast-icon { color:#fdab3d; }
+.crm-toast > div { flex:1; min-width:0; display:flex; flex-direction:column; gap:4px; overflow-wrap:anywhere; }
+.crm-toast strong { font-size:13px; font-weight:600; line-height:18px; }
+.crm-toast p { margin:0; font-size:12px; line-height:17px; color:var(--crm-muted,#676879); }
+.crm-toast > .crm-button { flex:none; }
+.crm-toast > .crm-icon-button { width:28px; height:28px; padding:4px; }
+@media(max-width:600px) {
+  .crm-followup-notice.crm-toast { inset:12px 16px auto; width:auto; flex-wrap:wrap; }
+}
+
+/* Delay presentation only: fast refreshes finish without flashing a toast. */
+.crm-toast.crm-refresh-toast { opacity:0; visibility:hidden; animation:crm-refresh-toast-in 120ms ease-out 350ms forwards; }
+@keyframes crm-refresh-toast-in { from { opacity:0; visibility:visible; } to { opacity:1; visibility:visible; } }
+@media(prefers-reduced-motion:reduce) { .crm-toast.crm-refresh-toast { animation-duration:1ms; } }
+
+/* Single-line query feedback keeps the global notice design with less empty space. */
+.crm-followup-notice.crm-toast.crm-refresh-toast { width:320px; min-height:56px; padding:12px 14px; gap:10px; }

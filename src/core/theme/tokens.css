@@ -1,0 +1,123 @@
+/* Shared visual contract. Beautiful Shadows formulas preserved exactly. */
+:root {
+  --crm-type-caption:12px;
+  --crm-type-body:14px;
+  --crm-type-section:16px;
+  --crm-type-page:20px;
+  /* Encabezados: referencia vigente de Seguimiento y bloques de Ventas. */
+  --crm-heading-family:var(--font-inter);
+  --crm-heading-color:var(--crm-ink);
+  --crm-heading-page-size:18px;
+  --crm-heading-page-weight:700;
+  --crm-heading-page-leading:22px;
+  --crm-heading-section-size:var(--crm-type-section);
+  --crm-heading-section-weight:600;
+  --crm-heading-section-leading:21px;
+  --crm-type-metric:28px;
+  --crm-blue: #0073ea;
+  --crm-login-original-panel: color-mix(in srgb,#0073ea 16%,#020d24);
+  --crm-blue-hover: #0060c0;
+  --crm-blue-ink: #0060c0;
+  --crm-on-blue: #fff;
+  --crm-on-blue-hover: var(--crm-on-blue);
+  --crm-primary-fill: var(--crm-blue);
+  --crm-primary-hover: var(--crm-blue-hover);
+  --crm-primary-border: var(--crm-blue);
+  --crm-status-ink: #FFFFFF;
+  --crm-status-info-bg: #0073EA;
+  --crm-status-info-ink: #0060C0;
+  --crm-status-info-soft: #E6F3FF;
+  --crm-status-success-bg: #00CA72;
+  --crm-status-warning-bg: #FDAB3D;
+  --crm-status-danger-bg: #E2445C;
+  --crm-status-neutral-bg: #DEE4E9;
+  --crm-status-on-bright: var(--crm-status-ink);
+  --crm-green-ink: #087f46;
+  --crm-amber-ink: #965508;
+  --crm-selected: #e6f3ff;
+  --crm-bg: #f6f7fb;
+  --crm-workspace: #f3f6fc;
+  --crm-white: #fff;
+  --crm-ink: #323338;
+  --crm-muted: #676879;
+  --crm-subtle: #c5c7d0;
+  --crm-line: #e6e9ef;
+  --crm-sidebar-line: #e1e5ef;
+  --crm-sidebar-width: 264px;
+  --crm-gutter: 24px;
+  --crm-row-hover:#f7f8fb; --crm-row-selected:#edf2f8;
+  --crm-focus: #005fcc;
+  --crm-control-focus-ring: var(--crm-blue);
+  --crm-field-focus-border: #69758a;
+  --crm-surface: var(--crm-white);
+  --crm-overlay-surface: var(--crm-surface);
+
+  /* Workspace navigation. Separate aliases let each surface adapt to a theme. */
+  --crm-rail-bg: var(--crm-bg);
+  --crm-rail-border: var(--crm-line);
+  --crm-rail-ink: #4b526b;
+  --crm-rail-hover: #e8edf6;
+  --crm-rail-hover-ink: var(--crm-rail-ink);
+  --crm-rail-avatar-bg: #e9edf5;
+  --crm-nav-bg: var(--crm-surface);
+  --crm-nav-border: #e1e6ef;
+  --crm-nav-ink: var(--crm-rail-ink);
+  --crm-nav-heading-ink: var(--crm-ink);
+  --crm-nav-muted: #69758a;
+  --crm-nav-hover: #edf3fa;
+  --crm-nav-hover-ink: var(--crm-nav-ink);
+  --crm-nav-selected: var(--crm-selected);
+  --crm-nav-selected-ink: var(--crm-blue);
+  --crm-nav-selected-label: var(--crm-blue-ink);
+  --crm-nav-card-border: #d9deea;
+  --crm-nav-divider: #edf0f5;
+  --crm-nav-team-bg: var(--crm-bg);
+  --crm-nav-team-all-bg: #f5f8fc;
+  --crm-nav-team-hover: #e9eef6;
+  --crm-nav-team-ink: var(--crm-nav-heading-ink);
+  --crm-nav-team-hover-ink: var(--crm-nav-team-ink);
+  --crm-nav-team-selected-ink: var(--crm-nav-team-ink);
+  --crm-nav-team-detail: var(--crm-muted);
+  --crm-nav-team-selected-hover: #dcebfa;
+  --crm-nav-team-count-bg: #e1edff;
+  --crm-nav-team-count-ink: #235689;
+  --crm-nav-retry-border: #c9e0fa;
+  --crm-nav-retry-hover: #d9edff;
+  --crm-nav-retry-hover-border: #a8cff7;
+  --crm-nav-compact-shadow: #32333818;
+  --crm-nav-compact-backdrop: #32333838;
+  --crm-ease-out: cubic-bezier(.16, 1, .3, 1);
+  --crm-motion-fast: 120ms;
+  --crm-motion-panel: 180ms;
+  --crm-filter-font-size: 13px;
+  --crm-filter-line-height: 18px;
+  --crm-filter-title-size: 14px;
+  --crm-filter-title-line-height: 20px;
+  --crm-filter-control-height: 32px;
+  --crm-filter-control-radius: 6px;
+  --crm-filter-control-padding: 10px;
+  --crm-shadow-control: 0px 2px 3px -1px rgba(0,0,0,0.1),0px 1px 0px 0px rgba(25,28,33,0.02),0px 0px 0px 1px rgba(25,28,33,0.08);
+  --crm-shadow-popover: 0px 0px 0px 1px rgba(0,0,0,0.06),0px 1px 1px -0.5px rgba(0,0,0,0.06),0px 3px 3px -1.5px rgba(0,0,0,0.06),0px 6px 6px -3px rgba(0,0,0,0.06),0px 12px 12px -6px rgba(0,0,0,0.06),0px 24px 24px -12px rgba(0,0,0,0.06);
+  --crm-shadow-dialog: 0 2.8px 2.2px rgba(0,0,0,.034),0 6.7px 5.3px rgba(0,0,0,.048),0 12.5px 10px rgba(0,0,0,.06),0 22.3px 17.9px rgba(0,0,0,.072),0 41.8px 33.4px rgba(0,0,0,.086),0 100px 80px rgba(0,0,0,.12);
+  --font-inter: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --color-primary: var(--crm-blue); --color-primary-hover: var(--crm-blue-hover);
+  --color-bg-app: var(--crm-bg); --color-border: var(--crm-line);
+  --color-text-title: var(--crm-ink); --color-text-muted: var(--crm-muted);
+  --bg-base: var(--crm-bg); --bg-panel: var(--crm-white); --bg-subpanel: var(--crm-bg); --bg-input: var(--crm-white);
+  --bg-fila-hover: var(--crm-selected); --borde-color: var(--crm-line);
+  --texto-fuerte: var(--crm-ink); --texto-suave: var(--crm-muted); --texto-secundario: var(--crm-muted); --texto-azul: var(--crm-blue);
+  --sombra-panel: none; --shadow-modal: var(--crm-shadow-dialog); --sombra-flotante: var(--crm-shadow-popover);
+  --radius-control: 6px; --radius-panel: 8px; --radius-modal: 12px;
+  --z-sticky: 40; --z-refresh: 45; --z-dropdown: 100; --z-flyout: 110; --z-overlay: 200; --z-modal: 300; --z-toast: 400;
+  --crm-control-radius: 6px;
+}
+
+@supports (color: contrast-color(#fff)) {
+  :root[data-crm-custom-accent] .crm-button-primary,
+  :root[data-crm-custom-accent] .crm-tone-icon[data-tone="info"] {
+    color: contrast-color(var(--crm-primary-fill));
+  }
+  :root[data-crm-custom-accent] .crm-button-primary:hover:enabled {
+    color: contrast-color(var(--crm-primary-hover));
+  }
+}

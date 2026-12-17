@@ -1,0 +1,232 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  scrollbar-width: thin;
+  scrollbar-color: var(--borde-color) var(--bg-base);
+}
+
+*::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+*::-webkit-scrollbar-track {
+  background: var(--bg-base);
+}
+
+*::-webkit-scrollbar-thumb {
+  background: var(--borde-color);
+  border-radius: 999px;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background: var(--texto-suave);
+}
+
+html {
+  background-color: var(--bg-base);
+}
+
+body {
+  font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background-color: var(--bg-base);
+  color: var(--texto-fuerte);
+  width: 100%;
+  min-height: 100vh;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-variant-numeric: tabular-nums;
+}
+
+#root {
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+:root {
+  --bg-base: #0B1120;
+  --bg-panel: #151F32;
+  --bg-subpanel: #1B273D;
+  --bg-header: #151F32;
+  --bg-fila: #151F32;
+  --bg-fila-hover: #1E293B;
+  --bg-input: #0F172A;
+  --borde-color: #26354D;
+  --borde-color-hover: #3B4F6B;
+  --borde-color-focus: #4E6688;
+  --focus-ring-color: rgba(250, 204, 21, 0.22);
+  --texto-fuerte: #F1F5F9;
+  --texto-secundario: #CBD5E1;
+  --texto-suave: #94A3B8;
+  --texto-azul: #60A5FA;
+  --texto-blanco-puro: #FFFFFF;
+
+  --sidebar-bg: #151F32;
+  --sidebar-border: #26354D;
+  --sidebar-text-strong: #FFFFFF;
+  --sidebar-text-soft: #94A3B8;
+  --sidebar-hover: #1E293B;
+  --sidebar-active-bg: rgba(250, 204, 21, 0.14);
+  --sidebar-active-border: rgba(250, 204, 21, 0.28);
+
+  --amarillo-marca: #FACC15;
+  --sombra-panel: 0 10px 25px -5px rgba(0, 0, 0, 0.4), 0 8px 10px -6px rgba(0, 0, 0, 0.2);
+  --sombra-kpi-normal: 0 2px 4px rgba(0, 0, 0, 0.15);
+  --sombra-kpi-activa: 0 12px 22px -4px rgba(0, 0, 0, 0.35), 0 4px 8px -2px rgba(0, 0, 0, 0.2);
+  --borde-kpi-normal: color-mix(in srgb, var(--borde-color) 50%, transparent);
+  --borde-kpi-activo: color-mix(in srgb, var(--borde-color) 90%, var(--texto-suave) 40%);
+
+  --overlay-bg: rgba(0, 0, 0, 0.55);
+  --overlay-bg-strong: rgba(0, 0, 0, 0.72);
+  --radius-control: 6px;
+  --radius-panel: 8px;
+  --radius-modal: 12px;
+  --shadow-modal: 0 24px 80px rgba(0, 0, 0, 0.45);
+
+  --z-content: 1;
+  --z-sticky: 20;
+  --z-refresh: 30;
+  --z-dropdown: 120;
+  --z-flyout: 160;
+  --z-overlay: 200;
+  --z-modal: 220;
+  --z-toast: 260;
+
+  /* Semántica estricta de estados operativos (Dealer Hub UX Laws) */
+  --estado-activo-bg: #16A34A;
+  --estado-activo-txt: #FFFFFF;
+  --estado-camino-bg: #D97706;
+  --estado-camino-txt: #FFFFFF;
+  --estado-cancelado-bg: #DC2626;
+  --estado-cancelado-txt: #FFFFFF;
+  --estado-orden-bg: #2563EB;
+  --estado-orden-txt: #FFFFFF;
+  --estado-pendiente-bg: #64748B;
+  --estado-pendiente-txt: #FFFFFF;
+
+  --status-activo-bg: rgba(16, 185, 129, 0.14);
+  --status-activo-text: #34D399;
+  --status-activo-border: rgba(16, 185, 129, 0.35);
+
+  --status-proceso-bg: rgba(59, 130, 246, 0.14);
+  --status-proceso-text: #60A5FA;
+  --status-proceso-border: rgba(59, 130, 246, 0.35);
+
+  --status-pendiente-bg: rgba(245, 158, 11, 0.14);
+  --status-pendiente-text: #FBBF24;
+  --status-pendiente-border: rgba(245, 158, 11, 0.35);
+
+  --status-cancelado-bg: rgba(239, 68, 68, 0.14);
+  --status-cancelado-text: #F87171;
+  --status-cancelado-border: rgba(239, 68, 68, 0.35);
+}
+
+[data-theme='light'] {
+  --bg-base: #EEF2F7;
+  --bg-panel: #FFFFFF;
+  --bg-subpanel: #F6F8FB;
+  --bg-header: #FFFFFF;
+  --bg-fila: #FFFFFF;
+  --bg-fila-hover: #F1F5F9;
+  --bg-input: #F8FAFC;
+  --borde-color: #D8E0EA;
+  --borde-color-hover: #a6b9cd;
+  --borde-color-focus: #7c94b0;
+  --focus-ring-color: rgba(250, 204, 21, 0.28);
+  --texto-fuerte: #0F172A;
+  --texto-secundario: #334155;
+  --texto-suave: #64748B;
+  --texto-azul: #1D4ED8;
+
+  --sidebar-bg: #171e2e;
+  --sidebar-border: #1E293B;
+  --sidebar-text-strong: #FFFFFF;
+  --sidebar-text-soft: #94A3B8;
+  --sidebar-hover: #1E293B;
+  --sidebar-active-bg: rgba(250, 204, 21, 0.14);
+  --sidebar-active-border: rgba(250, 204, 21, 0.28);
+
+  --amarillo-marca: #FACC15;
+  --sombra-panel: 0 10px 15px -3px rgba(0, 0, 0, 0.05), 0 4px 6px -4px rgba(0, 0, 0, 0.03);
+  --sombra-kpi-normal: 0 1px 3px rgba(0, 0, 0, 0.04);
+  --sombra-kpi-activa: 0 10px 18px -3px rgba(0, 0, 0, 0.06), 0 4px 6px -2px rgba(0, 0, 0, 0.02);
+  --borde-kpi-normal: color-mix(in srgb, var(--borde-color) 45%, transparent);
+  --borde-kpi-activo: color-mix(in srgb, var(--borde-color) 80%, var(--texto-suave) 30%);
+
+  --overlay-bg: rgba(15, 23, 42, 0.42);
+  --overlay-bg-strong: rgba(15, 23, 42, 0.58);
+  --shadow-modal: 0 24px 80px rgba(15, 23, 42, 0.24);
+
+  --estado-activo-bg: #15803D;
+  --estado-activo-txt: #FFFFFF;
+  --estado-camino-bg: #D97706;
+  --estado-camino-txt: #FFFFFF;
+  --estado-cancelado-bg: #DC2626;
+  --estado-cancelado-txt: #FFFFFF;
+  --estado-orden-bg: #1D4ED8;
+  --estado-orden-txt: #FFFFFF;
+  --estado-pendiente-bg: #475569;
+  --estado-pendiente-txt: #FFFFFF;
+
+  --status-activo-bg: #ECFDF5;
+  --status-activo-text: #047857;
+  --status-activo-border: #A7F3D0;
+
+  --status-proceso-bg: #EFF6FF;
+  --status-proceso-text: #1D4ED8;
+  --status-proceso-border: #BFDBFE;
+
+  --status-pendiente-bg: #FFFBEB;
+  --status-pendiente-text: #B45309;
+  --status-pendiente-border: #FDE68A;
+
+  --status-cancelado-bg: #FEF2F2;
+  --status-cancelado-text: #B91C1C;
+  --status-cancelado-border: #FECACA;
+}
+
+select option {
+  background-color: var(--bg-panel);
+  color: var(--texto-fuerte);
+}
+
+@keyframes slideInRight {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

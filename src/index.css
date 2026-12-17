@@ -1,0 +1,56 @@
+@import './core/theme/tokens.css';
+@import './core/theme/seguimiento.css';
+@import './core/theme/seguimiento-components.css';
+@import './core/theme/seguimiento-views.css';
+@import './core/theme/seguimiento-details.css';
+@import './core/theme/seguimiento-density.css';
+@import './core/theme/seguimiento-interaction.css';
+@import './core/theme/sales-sidebar.css';
+@import './core/theme/seguimiento-brand.css';
+@import './core/theme/loading-skeletons.css';
+@import './core/theme/seguimiento-scroll.css';
+@import './core/theme/primitives.css';
+@import './core/theme/tables-people.css';
+@import './core/theme/filters.css';
+@import './core/theme/data-tables.css';
+@import './core/theme/table-pagination.css';
+@import './core/theme/table-row-interactions.css';
+@import './core/theme/table-cell-focus.css';
+@import './core/theme/date-chips.css';
+@import './core/theme/forms.css';
+@import './core/theme/form-dialog.css';
+@import './core/theme/form-guidance.css';
+@import './core/theme/metric-cards.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+
+
+body {
+  font-family: var(--font-inter);
+  background-color: var(--color-bg-app);
+  color: var(--color-text-title);
+  margin: 0;
+  padding: 0;
+}
+
+/* Scrollbars discretos estilo Monday / CRM */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #C5C7D0;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #A0A4B8;
+}

@@ -1,0 +1,22 @@
+/* One vertical scroll area below the title, tabs and tools; the table keeps its horizontal scroll. */
+.seguimiento-page { height:100dvh; min-height:0; overflow:hidden; }
+.seguimiento-page > .seguimiento-header { flex:none; position:relative; z-index:40; }
+.seguimiento-page > .crm-followup-notice { flex:none; }
+.seguimiento-page > .seguimiento-fixed-kpis { flex:none; order:2; padding:10px var(--crm-gutter); background:#fff; min-width:0; }
+.seguimiento-page > .seguimiento-fixed-kpis + .seguimiento-workspace { padding-top:0; }
+.seguimiento-page > .seguimiento-workspace { flex:1; min-height:0; overflow-y:auto; overflow-x:hidden; overscroll-behavior-y:contain; scrollbar-gutter:stable; }
+.seguimiento-page > .seguimiento-workspace { order:3; }
+.seguimiento-workspace .seguimiento-table-scroll { max-height:none; overflow-x:auto; scrollbar-gutter:auto; }
+.seguimiento-workspace .crm-workspace-view { flex:none; }
+.seguimiento-workspace .seguimiento-table-card { flex:none; }
+/* Keep absolutely positioned accessible captions inside each report scroller. */
+@media(max-height:480px) { .seguimiento-page > .seguimiento-header .seguimiento-toolbar { padding-block:4px; } }
+@media(max-width:1100px), (max-height:480px) {
+ .seguimiento-fixed-kpis .seguimiento-kpis { display:flex; overflow-x:auto; gap:10px; padding-bottom:3px; }
+ .seguimiento-fixed-kpis .seguimiento-kpi,.seguimiento-fixed-kpis .seguimiento-kpi:nth-child(n+3) { flex:1 0 150px; min-height:64px; height:auto; padding:8px; gap:8px; }
+ .seguimiento-fixed-kpis .seguimiento-kpi-icon { width:36px; height:36px; flex:none; }
+ .seguimiento-fixed-kpis .seguimiento-kpi-icon > .figma-icon:first-child { width:36px; height:36px; }
+ .seguimiento-fixed-kpis .seguimiento-kpi-count { font-size:22px; line-height:26px; }
+ .seguimiento-fixed-kpis .seguimiento-kpi-label { font-size:11px; line-height:15px; }
+ .seguimiento-fixed-kpis .sales-skeleton-copy { gap:5px; }
+}

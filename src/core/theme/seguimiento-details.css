@@ -1,0 +1,37 @@
+/* Follow-up details from the Seguimiento frames and Componentes/Desplegable. */
+.crm-table-content { width:calc(100% + 160px); }
+.crm-add-column-cell { width:160px; }
+.crm-add-column-button { position:relative; width:33px; height:32px; display:grid; place-items:center; margin-left:4px; color:#0073EA; cursor:pointer; }
+.crm-add-column-button > .figma-icon { position:absolute; }
+.crm-add-column-button > span { position:relative; font-size:24px; font-weight:600; line-height:18px; }
+.seguimiento-table-scroll { scrollbar-color:#C5C7D0 #F6F7FB; scrollbar-width:thin; }
+.seguimiento-table-scroll::-webkit-scrollbar { height:8px; width:8px; }
+.seguimiento-table-scroll::-webkit-scrollbar-track { background:#F6F7FB; }
+.seguimiento-table-scroll::-webkit-scrollbar-thumb { background:#C5C7D0; border-radius:8px; }
+.seguimiento-table-card.is-grouped { background:transparent; border:0; border-radius:0; }
+.is-grouped .seguimiento-table-scroll { border-radius:0; }
+.is-grouped .crm-table-content { display:flex; flex-direction:column; gap:16px; padding-bottom:16px; }
+.crm-table-group-title { display:flex; align-items:center; gap:12px; height:30px; margin-bottom:8px; font-size:15px; line-height:20px; font-weight:600; color:var(--group-color); cursor:pointer; }
+.crm-table-group-title[aria-expanded="false"] .figma-icon { transform:rotate(-90deg); }
+.crm-table-group-grid { border-left:3px solid var(--group-color); background:white; }
+.crm-table-group-grid .seguimiento-table-heading, .crm-table-group-grid .seguimiento-table-heading th { height:36px; }
+.crm-table-group-grid .seguimiento-table-heading th { font-weight:400; }
+.crm-table-group-grid .seguimiento-table { min-width:0; }
+.crm-dropdown { display:block; width:100%; min-width:0; }
+.crm-dropdown-trigger { display:flex; align-items:center; justify-content:space-between; gap:12px; width:100%; height:36px; padding:0 12px; background:white; color:var(--crm-ink); border:1px solid var(--crm-subtle); border-radius:6px; font:inherit; text-align:left; cursor:pointer; }
+.crm-dropdown-trigger > span { overflow:hidden; white-space:nowrap; text-overflow:ellipsis; }
+.crm-dropdown-trigger > .figma-icon { flex:none; }
+.crm-dropdown-trigger:disabled { cursor:default; opacity:.6; }
+.crm-dropdown-trigger:focus-visible { outline:2px solid #0073EA; outline-offset:2px; }
+.venta-field.has-error .crm-dropdown-trigger { background:#FBD0DA; border-color:#E2445C; }
+.crm-dropdown-pagination { width:72px; }
+.crm-dropdown-pagination .crm-dropdown-trigger { height:28px; }
+.crm-popover.crm-standard-dropdown { padding:12px; gap:0; border:1px solid #E1E5EF; border-radius:8px; box-shadow:0 6px 18px rgb(0 0 0 / .14); z-index:125; }
+.crm-standard-options { display:flex; flex-direction:column; gap:4px; max-height:232px; overflow-y:auto; padding-right:14px; scrollbar-width:thin; scrollbar-color:#C5C7D0 #F6F7FB; }
+.crm-standard-options::-webkit-scrollbar { width:4px; }
+.crm-standard-options::-webkit-scrollbar-track { background:#F6F7FB; border-radius:999px; }
+.crm-standard-options::-webkit-scrollbar-thumb { background:#C5C7D0; border-radius:999px; }
+.crm-standard-option { display:flex; align-items:center; gap:8px; flex:none; height:32px; min-width:0; padding:0 12px; border-radius:4px; color:#676879; font-size:13px; font-weight:400; line-height:18px; text-align:left; cursor:pointer; }
+.crm-standard-option > span:last-child { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.crm-standard-option[aria-selected="true"] { background:#E2F3FF; color:#0073EA; }
+.crm-standard-option:hover, .crm-standard-option:focus-visible { background:#E2F3FF; outline:none; }

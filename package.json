@@ -1,0 +1,36 @@
+{
+  "name": "dealer-hub-showcase",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Public, read-only/in-memory frontend showcase of Dealer Hub (Landing, Dashboard, and limited Portability module).",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "lint": "eslint ."
+  },
+  "dependencies": {
+    "@tanstack/react-query": "5.104.1",
+    "img-auto-parallax": "^0.3.1",
+    "lucide-react": "^1.7.0",
+    "motion": "^14.0.0",
+    "react": "^19.2.4",
+    "react-dom": "^19.2.4",
+    "react-router-dom": "7.18.4"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.4",
+    "@types/react": "^19.2.14",
+    "@types/react-dom": "^19.2.3",
+    "@vitejs/plugin-react": "^6.0.1",
+    "autoprefixer": "^10.5.0",
+    "eslint": "^9.39.4",
+    "eslint-plugin-react-hooks": "^7.1.0",
+    "eslint-plugin-react-refresh": "^0.5.2",
+    "globals": "^17.4.0",
+    "postcss": "^8.5.10",
+    "tailwindcss": "^3.4.19",
+    "vite": "^8.0.1"
+  }
+}

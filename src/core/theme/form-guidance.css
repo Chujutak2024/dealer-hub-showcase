@@ -1,0 +1,78 @@
+/* Shared guided forms: the module supplies sections, validity and write actions. */
+.crm-form-field-label { display:inline-flex; align-items:center; gap:6px; min-width:0; }
+.crm-form-field-label-icon { display:inline-flex; flex:none; color:var(--crm-blue-ink); }
+.crm-form-section-icon { display:grid; place-items:center; flex:none; width:36px; height:36px; border-radius:8px; color:var(--crm-blue); background:var(--crm-selected); }
+.crm-guided-form-layout { display:grid; grid-template-columns:200px minmax(0,720px); align-items:start; gap:24px; width:min(944px,calc(100% - 48px)); margin:24px auto 0; }
+.crm-guided-form-layout .crm-form-body { width:100%; margin:0; }
+.crm-form-progress-nav { position:sticky; top:24px; min-width:0; padding:6px 0; }
+.crm-form-progress-nav h2 { margin:0 0 12px 10px; font-size:13px; line-height:18px; font-weight:600; color:var(--crm-ink); }
+.crm-form-progress-nav ol { display:flex; flex-direction:column; gap:6px; margin:0; padding:0; list-style:none; }
+.crm-form-progress-nav .crm-form-step { display:flex; align-items:center; justify-content:flex-start; width:100%; min-height:64px; height:auto; gap:10px; padding:10px; border-color:transparent; border-radius:8px; background:transparent; color:var(--crm-ink); text-align:left; }
+.crm-form-step-number { display:grid; place-items:center; width:26px; height:26px; flex:none; border:1px solid var(--crm-subtle); border-radius:50%; color:var(--crm-muted); font-size:12px; font-weight:600; }
+.crm-form-step-copy { display:flex; flex-direction:column; gap:3px; min-width:0; }
+.crm-form-step-copy strong { font-size:13px; line-height:18px; font-weight:500; }
+.crm-form-step-copy small { font-size:11px; line-height:16px; color:var(--crm-muted); }
+.crm-form-progress-nav .crm-form-step.is-current { background:var(--crm-selected); color:var(--crm-blue-ink); }
+.crm-form-step.is-current .crm-form-step-number { background:var(--crm-blue); border-color:var(--crm-blue); color:var(--crm-status-ink); }
+.crm-form-step-number.is-complete { color:var(--crm-blue-ink); border-color:var(--crm-blue); }
+.crm-form-progress-nav > p { margin:16px 10px 0; color:var(--crm-muted); font-size:12px; line-height:18px; }
+.crm-form-step-section { scroll-margin-block:24px 160px; }
+.crm-form-step-section:focus { outline:none; }
+.crm-form-comfortable { --crm-form-control-height:40px; }
+.crm-form-comfortable .crm-form-grid { gap:20px 16px; }
+.crm-form-comfortable :is(.venta-field,.crm-form-field) { font-size:13px; line-height:18px; gap:8px; }
+.crm-form-comfortable :is(.venta-field,.crm-form-field) :is(.crm-input,.crm-native-select,.crm-dropdown-trigger) { height:var(--crm-form-control-height); font-size:13px; line-height:18px; }
+.crm-form-comfortable .crm-button { min-height:var(--crm-form-control-height); height:var(--crm-form-control-height); font-size:13px; }
+.crm-form-comfortable .crm-form-section-heading { margin-bottom:20px; }
+.crm-form-comfortable .registrar-operation button { display:flex; align-items:center; justify-content:center; gap:8px; height:var(--crm-form-control-height); font-size:13px; }
+.crm-form-comfortable .registrar-operation .crm-button { background:transparent; border-color:transparent; color:var(--crm-ink); }
+.crm-form-comfortable .registrar-operation .crm-button.is-active { background:var(--crm-white); border-color:var(--crm-blue); color:var(--crm-blue-ink); }
+.crm-form-comfortable .registrar-operation .crm-button > svg { flex:none; }
+@media (hover:hover) and (pointer:fine) {
+  .crm-form-comfortable .registrar-operation .crm-button:hover:enabled { background:var(--crm-selected); }
+}
+.crm-form-guided .crm-form-header .crm-button { width:auto; min-width:140px; min-height:40px; height:40px; padding-inline:14px; font-size:13px; }
+.crm-form-guided .crm-form-intro-row > .crm-button { width:auto; min-width:112px; padding-inline:14px; }
+.crm-form-guided .crm-form-footer { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; padding:12px; }
+.crm-form-footer-status { display:flex; flex:1 1 240px; flex-direction:column; gap:6px; min-width:0; }
+.crm-form-completion { display:flex; align-items:center; gap:10px; min-width:0; color:var(--crm-blue-ink); }
+.crm-form-completion > svg { flex:none; }
+.crm-form-completion > div { display:flex; flex-direction:column; gap:2px; min-width:0; }
+.crm-form-completion strong { font-size:13px; line-height:18px; font-weight:500; color:var(--crm-ink); }
+.crm-form-completion span { font-size:12px; line-height:17px; color:var(--crm-muted); }
+.crm-form-completion[data-complete=true] > svg { color:var(--crm-green-ink); }
+.crm-form-footer-actions { display:flex; align-items:center; gap:10px; }
+.crm-form-footer-actions .crm-button { min-width:104px; padding-inline:14px; white-space:nowrap; }
+.crm-form-footer-actions .crm-button-primary { min-width:140px; }
+.crm-form-comfortable .crm-form-validation { flex:none; }
+.crm-form-comfortable .crm-form-validation .crm-button { min-height:28px; height:auto; padding:3px 0; border:0; background:transparent; color:var(--crm-blue-ink); font-size:12px; text-align:left; justify-content:flex-start; }
+@media (max-width:1120px) {
+  .crm-guided-form-layout { grid-template-columns:168px minmax(0,1fr); width:calc(100% - 32px); gap:16px; }
+}
+@media (max-width:900px) {
+  .crm-guided-form-layout { grid-template-columns:minmax(0,1fr); width:min(720px,calc(100% - 32px)); margin-top:16px; }
+  .crm-form-progress-nav { top:8px; z-index:20; padding:6px; border:1px solid var(--crm-line); border-radius:8px; background:var(--crm-white); }
+  .crm-form-progress-nav h2,.crm-form-progress-nav > p,.crm-form-step-copy small { display:none; }
+  .crm-form-progress-nav ol { flex-direction:row; gap:4px; }
+  .crm-form-progress-nav li { flex:1; min-width:0; }
+  .crm-form-progress-nav .crm-form-step { flex-direction:column; justify-content:flex-start; min-height:72px; height:100%; gap:5px; padding:6px 4px; text-align:center; }
+  .crm-form-step-copy strong { font-size:12px; line-height:16px; }
+  .crm-form-step-section { scroll-margin-block-start:110px; }
+}
+@media (max-width:600px) {
+  .crm-guided-form-layout { width:calc(100% - 24px); gap:12px; }
+  .crm-form-comfortable .crm-form-grid { gap:18px; }
+  .crm-form-guided .crm-form-footer { gap:10px; }
+  .crm-form-footer-status { flex-basis:100%; }
+  .crm-form-footer-actions { width:100%; }
+  .crm-form-footer-actions .crm-button { flex:1; min-width:0; padding-inline:10px; }
+  .crm-form-guided .crm-form-intro-row { display:grid; grid-template-columns:36px minmax(0,1fr); }
+  .crm-form-guided .crm-form-intro-row > .crm-button { grid-column:1 / -1; width:100%; }
+  .crm-form-comfortable .registrar-operation .crm-button { padding-inline:6px; gap:6px; }
+  .crm-form-step-section { scroll-margin-block-end:200px; }
+}
+@media (pointer:coarse) {
+  .crm-form-comfortable { --crm-form-control-height:44px; }
+  .crm-form-guided .crm-form-header .crm-button { min-height:44px; }
+  .crm-form-comfortable .crm-form-validation .crm-button { min-height:44px; }
+}

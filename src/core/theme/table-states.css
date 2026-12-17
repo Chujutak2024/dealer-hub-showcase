@@ -1,0 +1,16 @@
+/* Standalone presentation of the same state used inside Sales tables. */
+.crm-table-state-panel { display:grid; place-items:center; min-height:220px; padding:24px 16px; }
+
+/* Optional card presentation; existing Sales states retain their defaults. */
+.crm-table-state-panel[data-size="compact"] { min-height:200px; padding:20px 12px; }
+.crm-table-state[data-size="compact"] { min-height:0; width:min(360px,100%); padding:0; gap:10px; }
+.crm-table-state[data-size="compact"] h2 { font-size:14px; line-height:20px; font-weight:600; }
+.crm-table-state[data-size="compact"] p { font-size:12px; line-height:19px; max-width:36ch; }
+.crm-table-state[data-size="compact"] .crm-table-state-icon { width:46px; height:46px; }
+.crm-table-state[data-size="compact"] .crm-table-state-icon > svg { width:22px; height:22px; stroke-width:1.7; }
+.crm-table-state[data-tone] .crm-table-state-icon { color:var(--crm-state-accent); background:color-mix(in srgb,var(--crm-state-accent) 12%,var(--crm-white)); }
+.crm-table-state[data-tone="blue"] { --crm-state-accent:var(--crm-blue); }
+.crm-table-state[data-tone="success"] { --crm-state-accent:var(--crm-status-success-bg); }
+.crm-table-state[data-tone="warning"] { --crm-state-accent:var(--crm-status-warning-bg); }
+.crm-table-state[data-tone="danger"] { --crm-state-accent:var(--crm-status-danger-bg); }
+.crm-table-state[data-tone="neutral"] { --crm-state-accent:var(--crm-muted); }

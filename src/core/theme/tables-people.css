@@ -1,0 +1,64 @@
+/* A shared presentation for secondary tables; Seguimiento retains its editor. */
+.crm-cell-avatar { width:32px; height:32px; border:1px solid color-mix(in srgb,var(--crm-blue) 28%,var(--crm-white)); border-radius:50%; color:var(--crm-blue-ink); background:var(--crm-selected); font-size:12px; font-weight:600; line-height:1; overflow:hidden; }
+.crm-person-chip { display:inline-flex; align-items:center; justify-content:center; min-width:36px; min-height:36px; padding:2px; border-radius:50%; cursor:pointer; background:transparent; color:var(--crm-ink); }
+.crm-person-chip .crm-cell-avatar { width:32px; height:32px; }
+.crm-person-chip.has-nickname { justify-content:flex-start; gap:8px; max-width:100%; border-radius:5px; text-align:start; }
+.crm-person-chip.has-nickname .crm-cell-avatar { flex:none; }
+.crm-person-nickname { min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.crm-cell-avatar > img { width:100%; height:100%; object-fit:cover; border-radius:50%; }
+.crm-person-chip.is-name { border-radius:5px; padding:4px 8px; max-width:100%; }
+.crm-person-chip.is-name > span { white-space:normal; overflow-wrap:anywhere; font-size:12px; line-height:16px; }
+.crm-person-chip[aria-pressed="true"] { background:var(--crm-selected); }
+@media (hover:hover) and (pointer:fine) {
+ .crm-person-chip { transition:background-color 120ms ease-out; }
+ .crm-person-chip:hover { background:var(--crm-selected); }
+ .crm-person-chip:hover .crm-cell-avatar { border-color:var(--crm-blue); }
+}
+.crm-person-chip:focus-visible { outline:2px solid var(--crm-blue); outline-offset:2px; }
+.crm-person-display-control { white-space:nowrap; }
+.crm-person-tooltip { min-width:min(260px,calc(100vw - 16px)); padding:14px; box-shadow:var(--crm-shadow-popover); }
+body:has([aria-modal="true"]) .crm-person-tooltip { z-index:calc(var(--z-modal) + 10); }
+.crm-person-card { display:flex; align-items:center; gap:12px; min-width:0; text-align:left; white-space:normal; }
+.crm-person-card > .crm-cell-avatar { width:56px; height:56px; font-size:18px; }
+.crm-person-card-content { display:flex; flex-direction:column; align-items:flex-start; gap:5px; min-width:0; overflow-wrap:anywhere; }
+.crm-person-card-content > strong { color:var(--crm-ink); font-size:var(--crm-type-body); font-weight:600; line-height:20px; }
+.crm-person-card-detail { color:var(--crm-muted); font-size:var(--crm-type-caption); line-height:17px; }
+.crm-person-card-status { padding:2px 6px; border:1px solid var(--crm-line); border-radius:4px; color:var(--crm-muted); background:var(--crm-bg); font-size:var(--crm-type-caption); line-height:16px; }
+.crm-person-menu-heading { margin-bottom:6px; padding:10px 8px 14px; border-bottom:1px solid var(--crm-line); }
+.crm-person-column.is-avatar { width:76px; }
+.crm-person-column.is-name { width:220px; }
+.crm-avatar-table :is(td,th):has(> .crm-tooltip-anchor > .crm-person-chip) { text-align:center; }
+.crm-avatar-table .crm-person-chip { vertical-align:middle; }
+.prod-table.crm-avatar-table th:nth-child(2) { text-align:center; }
+.prod-companion:not(:has(.crm-person-chip.is-name)) { grid-template-columns:36px minmax(0,1fr) 24px; }
+.prod-members-table,.prod-plans-table { table-layout:fixed; }
+.prod-members-table th { white-space:normal; }
+.crm-popover.crm-person-menu-in-dialog { z-index:calc(var(--z-modal) + 10); }
+.crm-advisor-list > .crm-tooltip-anchor { min-width:0; }
+.crm-advisor-list .crm-person-chip.crm-advisor { display:flex; width:100%; height:76px; min-height:76px; border-radius:6px; }
+.crm-advisor-list .crm-person-chip.crm-advisor.is-active { background:var(--crm-selected); box-shadow:inset 0 0 0 1px var(--crm-blue); }
+.crm-advisor-list .crm-person-chip.crm-advisor .crm-cell-avatar { width:32px; height:32px; }
+.crm-filter-bulk { flex-wrap:wrap; }
+.crm-data-table-scroll { position:relative; min-width:0; overflow-x:auto; }
+.crm-data-table { width:100%; }
+.prod-table.crm-avatar-table .prod-name { text-align:center; }
+.crm-data-table:where(:not(.crm-row-interactions)) :is(td,tbody th) { transition:box-shadow 120ms ease-out; }
+.crm-data-table:where(:not(.crm-row-interactions)) tbody tr:hover > :is(td,th) { box-shadow:inset 0 0 0 999px rgb(0 115 234 / .025); }
+.crm-data-table:where(:not(.crm-row-interactions)) tbody :is(td,th):hover { box-shadow:inset 0 0 0 1px rgb(103 104 121 / .32); }
+.crm-group-toggle { display:inline-flex; gap:8px; align-items:center; cursor:pointer; }
+.crm-group-toggle > svg { flex:none; transition:transform 140ms cubic-bezier(.23,1,.32,1); }
+.crm-group-toggle[aria-expanded="false"] > svg { transform:rotate(-90deg); }
+.crm-group-toggle:focus-visible > svg { transition:none; }
+.crm-data-table-scroll:focus-visible { outline:2px solid var(--crm-blue); outline-offset:2px; }
+.prod-profile-portrait .crm-person-chip .crm-cell-avatar { background:transparent; border:0; font-size:28px; width:104px; height:104px; }
+.prod-profile-portrait .crm-person-chip { width:104px; height:104px; position:absolute; inset:0; margin:auto; }
+.prod-profile > h2 .crm-person-chip,.prod-profile > h2 .crm-person-chip > span { font:inherit; }
+.team-member-row { grid-template-columns:387px 155px 155px 128px 158px 135px minmax(198px,1fr); }
+.team-member-row > :first-child { padding:4px 12px; }
+.seguimiento-table .crm-column-heading .crm-column-sort { top:0; right:22px; left:auto; transform:none; width:20px; height:20px; border:0; }
+@keyframes crm-table-reveal { from { opacity:.6; } to { opacity:1; } }
+@media (prefers-reduced-motion:reduce) {
+ .crm-person-chip { transition:none; }
+ .crm-data-table :is(td,th),.crm-group-toggle > svg { transition:none; }
+}
+.crm-person-chip:focus-visible { transition:none; }

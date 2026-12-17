@@ -1,0 +1,281 @@
+/* Seguimiento proportions at browser 100%: stable navigation, compact controls,
+   bounded menus and independent horizontal overflow for the table and filters. */
+:root {
+  --crm-sidebar-width:244px;
+  --crm-gutter:20px;
+  --crm-table-density:1;
+}
+.crm-sidebar { padding:12px 12px 10px; }
+.crm-brand-mark { width:32px; height:32px; border-radius:8px; font-size:12px; }
+.crm-sidebar strong { font-size:12px; line-height:16px; }
+.crm-brand-copy span, .crm-campaign > div > span, .crm-team-row label > div > span, .crm-sidebar-profile > div > span { font-size:11px; line-height:15px; }
+.crm-sidebar-scroll { margin-top:12px; scrollbar-width:none; }
+.crm-sidebar-scroll::-webkit-scrollbar { display:none; }
+.crm-nav-item { height:30px; padding:0 10px; gap:7px; font-size:12px; line-height:16px; }
+.crm-nav-item small { font-size:11px; }
+.crm-sidebar-section { margin-top:12px; padding-top:12px; }
+.crm-sidebar h2 { margin-bottom:6px; font-size:11px; line-height:15px; }
+.crm-campaign { height:44px; padding:6px 10px; gap:7px; }
+.crm-campaign-icon { width:24px; height:24px; }
+.crm-campaign-nav { gap:3px; margin-top:6px; padding-left:12px; }
+.crm-all-teams { height:30px; padding:0 10px; font-size:11px; }
+.crm-team-row { min-height:44px; padding:6px 8px; gap:6px; }
+.crm-team-row label { gap:6px; }
+.crm-team-row label > div > span { font-size:11px; line-height:15px; white-space:nowrap; }
+.crm-team-eye { width:24px; height:24px; }
+.crm-sidebar-profile { height:48px; margin-top:10px; padding:6px 10px; }
+.crm-sidebar-slot[data-collapsed="true"], .crm-sidebar-slot[data-compact="true"] { width:64px; }
+.crm-sidebar-slot[data-compact="true"][data-collapsed="false"] .crm-sidebar { width:244px; }
+.crm-sidebar-backdrop { left:244px; }
+.seguimiento-title { height:48px; font-size:18px; line-height:22px; }
+.seguimiento-tabs, .seguimiento-tab { height:34px; }
+.seguimiento-tab { padding:0 14px; font-size:12px; line-height:16px; }
+.seguimiento-toolbar { min-height:42px; padding:6px var(--crm-gutter); gap:6px 12px; }
+.seguimiento-toolbar-filters { gap:6px; }
+.seguimiento-toolbar .crm-button { height:28px; padding:0 12px; gap:7px; font-size:12px; line-height:16px; }
+.seguimiento-toolbar .crm-icon-button { width:28px; padding:0; }
+.seguimiento-search { width:265px; height:28px; padding:0 10px; gap:7px; }
+.seguimiento-search input { font-size:12px; }
+.seguimiento-workspace { gap:10px; padding:10px var(--crm-gutter) 14px; }
+.seguimiento-kpis { gap:24px; }
+.seguimiento-kpi, .seguimiento-kpi:nth-child(n+3) { height:85px; padding:10px; gap:12px; }
+.seguimiento-kpi-count { font-size:24px; line-height:28px; }
+.seguimiento-kpi-label { font-size:13px; line-height:17px; font-weight:500; }
+.seguimiento-table { min-width:0; font-size:10.5px; line-height:14px; }
+.seguimiento-table-heading, .seguimiento-table-heading th { height:41px; }
+.seguimiento-table-heading th { font-size:10.5px; font-weight:500; }
+.seguimiento-table th, .seguimiento-table td { padding:0 10px; }
+.seguimiento-table tbody td { height:42px; }
+.seguimiento-status { min-height:41px; padding:0 10px; font-size:11px; line-height:14px; }
+.crm-order-link, .crm-plan-cell, .crm-edit-cell, .crm-plain-cell { font-size:10.5px; line-height:14px; }
+.crm-date-cell small { font-size:10px; }
+.crm-edit-cell { min-height:28px; }
+.seguimiento-table-card.has-table-state .seguimiento-table-scroll,
+.seguimiento-table-card.has-table-state .seguimiento-pagination { display:none; }
+.seguimiento-table-card .crm-table-state-area { position:static; inset:auto; min-height:220px; padding:24px 16px; }
+.crm-table-state { width:min(420px,100%); min-height:0; padding:0; gap:10px; }
+.crm-table-state-icon { width:42px; height:42px; }
+.crm-table-state-icon .figma-icon { width:20px; height:20px; }
+.crm-table-state h2 { font-size:14px; line-height:20px; color:var(--crm-ink); }
+.crm-table-state p { max-width:360px; font-size:12px; line-height:17px; overflow-wrap:anywhere; }
+.crm-table-state-actions { margin-top:4px; gap:8px; max-width:100%; }
+.crm-table-state-actions .crm-button { min-height:32px; height:auto; padding:6px 12px; font-size:12px; line-height:18px; white-space:normal; }
+.seguimiento-page > .seguimiento-workspace { order:2; }
+.seguimiento-pagination { height:41px; padding:8px 14px; font-size:11px; }
+.crm-table-group-title { height:26px; margin-bottom:7px; gap:10px; font-size:13px; line-height:18px; }
+.is-grouped .crm-table-content { gap:14px; padding-bottom:14px; }
+.crm-table-group-grid .seguimiento-table-heading, .crm-table-group-grid .seguimiento-table-heading th { height:34px; }
+
+/* 558px in the first four columns + 30px gaps + 26px padding/border.
+   Creation date and Location are reached through the horizontal scrollbar. */
+.crm-popover.crm-filter-panel { width:614px; height:300px; padding:12px; gap:10px; overflow:hidden; }
+.crm-filter-panel .crm-panel-heading { flex:none; min-height:28px; gap:8px; }
+.crm-filter-panel h2 { font-size:14px; line-height:20px; }
+.crm-filter-panel .crm-button { height:28px; padding:0 12px; font-size:12px; line-height:16px; }
+.crm-filter-panel .crm-quick-filters { width:100%; flex:1 1 0; min-width:0; min-height:0; height:auto; align-items:flex-start; gap:10px; overscroll-behavior-x:contain; }
+.crm-filter-panel .crm-filter-section { flex:0 0 auto; width:126px; gap:7px; }
+.crm-filter-panel .crm-plan-section { width:187px; }
+.crm-filter-panel .crm-operator-section { width:126px; }
+.crm-filter-panel .crm-modality-section { width:109px; }
+.crm-filter-panel .crm-state-section { width:136px; }
+.crm-filter-panel .crm-date-section { width:150px; }
+.crm-filter-panel .crm-location-section { width:207px; }
+.crm-filter-panel .crm-filter-section strong { font-size:12px; line-height:16px; }
+.crm-filter-panel .crm-filter-title button { font-size:10px; }
+.crm-filter-panel .crm-plan-list { height:178px; flex:none; gap:5px; padding-right:5px; overflow-y:auto; }
+.crm-filter-panel .crm-filter-choice { min-height:28px; height:28px; padding:0 10px; gap:7px; font-size:12px; line-height:16px; font-weight:500; }
+.crm-filter-panel .crm-date-input input, .crm-filter-panel .crm-select select { height:28px; padding-left:10px; font-size:12px; }
+.crm-filter-panel .crm-date-section .crm-field, .crm-filter-panel .crm-location-section .crm-field { font-size:10px; line-height:16px; }
+.crm-filter-panel .crm-horizontal-range { height:8px; margin:0; }
+
+/* Compact menu families. The row status picker keeps its own dimensions. */
+.crm-popover:is(.crm-month-panel,.crm-advisor-panel,.crm-search-panel,.crm-sort-panel,.crm-group-panel,.crm-column-panel) { padding:12px; gap:10px; border-radius:8px; }
+.crm-popover:is(.crm-advisor-panel,.crm-search-panel,.crm-sort-panel,.crm-group-panel,.crm-column-panel) h2 { font-size:14px; line-height:20px; }
+.crm-popover:is(.crm-month-panel,.crm-advisor-panel,.crm-search-panel,.crm-sort-panel,.crm-group-panel,.crm-column-panel) .crm-button { height:28px; padding:0 10px; font-size:12px; line-height:16px; }
+.crm-popover:is(.crm-month-panel,.crm-advisor-panel,.crm-search-panel,.crm-sort-panel,.crm-group-panel,.crm-column-panel) .crm-icon-button { width:28px; padding:0; }
+.crm-popover:is(.crm-advisor-panel,.crm-sort-panel,.crm-group-panel,.crm-column-panel) .crm-panel-heading { min-height:28px; gap:8px; }
+.crm-popover:is(.crm-sort-panel,.crm-group-panel) .crm-field { font-size:11px; line-height:16px; }
+.crm-popover:is(.crm-sort-panel,.crm-group-panel) .crm-select select { height:28px; font-size:12px; padding-left:10px; }
+.crm-group-panel .crm-checkbox-label { font-size:12px; line-height:18px; }
+.crm-group-panel .crm-group-fields { gap:10px; }
+.crm-sort-panel .crm-sort-row { grid-template-columns:minmax(0,1fr) 150px 28px; gap:8px; }
+.crm-month-panel .crm-year-selector { height:28px; }
+.crm-month-panel .crm-month-list { max-height:196px; }
+.crm-month-panel .crm-month { height:28px; font-size:12px; padding:0 10px; }
+.crm-advisor-panel { min-height:0; }
+.crm-advisor-panel .crm-caption { font-size:11px; line-height:16px; }
+.crm-advisor-panel .crm-advisor-list { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); height:auto; max-height:276px; overflow-x:hidden; overflow-y:auto; gap:8px; padding:2px; }
+.crm-advisor-panel .crm-advisor { width:100%; height:auto; min-height:76px; padding:6px; border-radius:6px; background:var(--crm-bg); }
+.crm-advisor-panel .crm-advisor.is-active { background:var(--crm-selected); }
+.crm-advisor-panel .crm-advisor small { white-space:normal; overflow-wrap:anywhere; text-align:center; }
+.crm-filter-bulk { display:flex; flex-wrap:wrap; align-items:center; gap:6px; }
+.crm-filter-bulk small { font-size:11px; line-height:16px; color:var(--crm-muted); margin-left:auto; }
+.crm-filter-panel .crm-plan-list { height:142px; }
+.crm-filter-title button:disabled { opacity:.45; cursor:default; }
+@media (max-width:480px) {
+  .crm-advisor-panel .crm-panel-heading { flex-wrap:wrap; }
+  .crm-advisor-panel .crm-panel-heading h2 { flex-basis:100%; }
+  .crm-advisor-panel .crm-advisor-list { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .crm-filter-bulk small { flex-basis:100%; margin-left:0; }
+}
+.crm-advisor-panel .crm-advisor > span { width:32px; height:32px; font-size:12px; }
+.crm-advisor-panel .crm-advisor small { font-size:11px; line-height:16px; }
+.crm-search-panel { height:330px; }
+.crm-search-panel .crm-search-column { min-height:28px; font-size:12px; }
+.crm-popover.crm-column-panel { padding:8px; gap:8px; border-color:#e9ecf2; border-radius:6px; box-shadow:0 4px 16px rgb(50 51 56 / .11); }
+.crm-column-panel .crm-panel-heading h2 { font-size:12px; line-height:18px; font-weight:500; }
+.crm-popover.crm-column-panel .crm-panel-heading { min-height:24px; }
+.crm-popover.crm-column-panel .crm-button { height:26px; font-size:11px; }
+.crm-popover.crm-column-panel .crm-icon-button { width:24px; height:24px; }
+.crm-column-panel .crm-column-option { min-height:28px; height:auto; gap:8px; padding:4px 8px; border-radius:4px; font-size:12px; line-height:18px; font-weight:400; white-space:normal; transition:background-color 120ms ease,color 120ms ease,box-shadow 120ms ease; }
+.crm-column-option > svg { transition:color 120ms ease; }
+.crm-column-option > svg { flex:none; color:#676879; }
+.crm-column-option > svg:last-child:not(:first-child) { margin-left:auto; }
+.crm-column-option > span { min-width:0; }
+.crm-column-panel .crm-column-option:hover { background:#f0f2f6; }
+.crm-column-panel .crm-column-option.is-active { background:#e6f3ff; color:var(--crm-blue); box-shadow:inset 0 0 0 1px var(--crm-blue); font-weight:500; }
+.crm-column-panel .crm-column-option.is-active > svg { color:var(--crm-blue); }
+.crm-column-close { display:grid; place-items:center; width:24px; height:24px; flex:none; border-radius:4px; color:#676879; }
+.crm-column-close:hover { background:#f0f2f6; }
+.crm-column-panel .crm-panel-heading h2 { padding-left:8px; }
+.crm-column-panel .crm-column-actions hr { background:#edf0f5; margin:4px 0; }
+.crm-column-panel .crm-column-actions { margin-top:0; }
+.crm-column-panel .crm-caption { font-size:11px; line-height:16px; }
+.crm-column-panel .crm-column-values { max-height:176px; gap:4px; }
+.crm-column-panel .crm-column-value { min-height:28px; padding:4px 8px; border-radius:4px; font-size:12px; line-height:18px; font-weight:400; overflow-wrap:anywhere; }
+.crm-column-panel .crm-column-value.is-active { background:#e6f3ff; color:var(--crm-blue); font-weight:500; }
+.crm-column-panel .crm-column-catalog { height:auto; max-height:300px; padding:0 4px 4px; gap:14px; }
+.crm-column-panel .crm-search-field input { font-size:12px; }
+.crm-column-catalog-search { display:flex; align-items:center; gap:6px; }
+.crm-column-catalog-search .crm-search-field { flex:1; min-width:0; height:30px; padding:0 8px; gap:6px; border-radius:4px; }
+.crm-column-catalog-search .crm-search-field:focus-within { border-color:var(--crm-blue); box-shadow:0 0 0 1px #0073ea16; }
+.crm-column-catalog-search input:focus-visible { outline:none; }
+.crm-column-category h3 { margin:0 0 5px; padding-left:4px; color:#8b8e9b; font-size:10px; line-height:14px; font-weight:400; }
+.crm-column-catalog-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:2px 6px; }
+.crm-column-panel .crm-column-catalog-grid .crm-column-option { padding:4px; gap:6px; font-size:11px; line-height:16px; }
+.crm-column-empty { padding:16px 8px; font-size:12px; color:var(--crm-muted); }
+.crm-column-trigger:focus-visible { opacity:1; }
+.crm-column-trigger[aria-expanded="true"] { opacity:1; color:var(--crm-blue); background:#e6f3ff; box-shadow:inset 0 0 0 1px var(--crm-blue); }
+.crm-column-panel button:focus-visible { outline:2px solid var(--crm-blue); outline-offset:-2px; }
+.seguimiento-table .crm-column-added { animation:crm-column-added 1600ms ease-out; }
+@keyframes crm-column-added { 0%,45% { background:#e6f3ff; } 100% { background:transparent; } }
+@media (prefers-reduced-motion:reduce) {
+  .crm-popover.crm-column-panel,.seguimiento-table .crm-column-added { animation:none; }
+  .seguimiento-table .crm-column-added { background:#e6f3ff; }
+  .crm-column-panel .crm-column-option,.crm-column-option > svg { transition:none; }
+}
+.crm-popover.crm-standard-dropdown { padding:10px; border-radius:8px; }
+.crm-standard-dropdown .crm-standard-options { max-height:196px; }
+.crm-standard-dropdown .crm-standard-option { height:28px; font-size:12px; padding:0 10px; }
+.crm-add-column-button { display:inline-flex; align-items:center; justify-content:center; width:28px; height:28px; padding:0; border:0; border-radius:4px; background:transparent; color:#8b8e9b; cursor:pointer; }
+.crm-add-column-button:hover,.crm-add-column-button[aria-expanded="true"] { color:#323338; background:#f0f2f6; }
+.crm-add-column-button:focus-visible { outline:2px solid var(--crm-blue); outline-offset:2px; }
+
+/* Report density follows the main view; only its table scrolls when needed. */
+
+/* Registration is a focused form. */
+.registrar-operation { margin-top:16px; padding:3px; gap:6px; }
+.registrar-operation button { height:28px; font-size:12px; }
+.registration-confirm-overlay .crm-dialog { padding:14px; gap:14px; }
+.registration-confirm-overlay .crm-dialog h2 { font-size:14px; line-height:19px; }
+.registration-confirm-overlay .crm-dialog p { font-size:14px; line-height:20px; }
+.registration-confirm-overlay .crm-panel-heading { min-height:29px; }
+.registration-confirm-overlay .crm-button { height:29px; padding:0 12px; font-size:12px; }
+.registration-confirm-overlay .crm-icon-button { width:29px; padding:0; }
+.registration-confirm-overlay .crm-dialog-actions { gap:7px; }
+.registration-confirm-overlay .crm-dialog-actions > .crm-button-primary { min-width:101px; }
+.crm-route-page,.crm-workspace-view { min-width:0; }
+.crm-workspace-view { display:flex; flex-direction:column; gap:10px; }
+@media (prefers-reduced-motion:reduce) { .crm-app-layout .crm-sidebar-slot { transition:none; } }
+.template-overlay .crm-drawer > .crm-panel-heading { padding:16px; }
+.template-overlay .crm-drawer .crm-panel-heading h2 { font-size:16px; line-height:22px; }
+.template-overlay .template-description { padding:0 16px 16px; font-size:12px; line-height:18px; }
+.template-overlay .template-body { padding:16px; gap:16px; }
+.template-overlay .template-body pre,.template-overlay .template-info { font-size:12px; line-height:18px; }
+
+/* Compact order detail: preserve its tabs, two cards and fixed footer.
+   Natural card heights avoid empty space; scrolling follows actual overflow. */
+.detail-overlay .venta-detail-header { min-height:72px; padding:16px; gap:12px; }
+.detail-overlay .venta-detail-header > div { min-width:0; }
+.detail-overlay .venta-detail-title { gap:12px; }
+.detail-overlay .venta-detail-title h1 { font-size:20px; line-height:26px; overflow-wrap:anywhere; }
+.detail-overlay .venta-detail-header p { margin-top:8px; }
+.detail-overlay .venta-status-badge { padding:5px 14px; }
+.detail-overlay .venta-detail-tabs { height:44px; padding:0 16px; overflow-x:auto; }
+.detail-overlay .venta-detail-tabs button { min-width:96px; padding:0 14px; font-size:12px; }
+.detail-overlay .venta-detail-body { padding:16px; gap:12px; overflow:auto; }
+.detail-overlay .venta-detail-card { padding:12px; min-height:0; }
+.detail-overlay .venta-detail-card > h2 { font-size:15px; line-height:20px; margin-bottom:14px; }
+.detail-overlay .venta-grid { gap:16px 12px; }
+.detail-overlay .venta-field { gap:6px; font-size:12px; line-height:17px; overflow-wrap:anywhere; }
+.detail-overlay .venta-field input,.detail-overlay .venta-field select,.detail-overlay .crm-dropdown-trigger { height:32px; padding-inline:10px; font-size:12px; }
+.detail-overlay .crm-dropdown-trigger { min-width:0; gap:8px; }
+.detail-overlay .venta-date-control input { padding-left:34px; }
+.detail-overlay .venta-field textarea { min-height:90px; padding:10px; }
+.detail-overlay .venta-client-name { gap:16px; margin-bottom:18px; }
+.detail-overlay .venta-client-avatar { width:52px; height:52px; font-size:20px; }
+.detail-overlay .venta-client-grid { grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr); }
+.detail-overlay .venta-client-link { width:120px; margin-top:20px; }
+.detail-overlay .venta-detail-section { margin-top:16px; padding-top:14px; gap:12px; }
+.detail-overlay .venta-detail-section dl { grid-template-columns:minmax(0,1fr) minmax(0,1.5fr); gap:14px; font-size:12px; line-height:18px; overflow-wrap:anywhere; }
+.detail-overlay .venta-coordination { padding:14px; }
+.detail-overlay .venta-activity > textarea { min-height:72px; font-size:12px; line-height:17px; }
+.detail-overlay .venta-publish { margin-bottom:20px; min-width:80px; }
+.detail-overlay .venta-activity-tabs { gap:5px; margin-bottom:20px; }
+.detail-overlay .venta-activity-tabs button { padding:7px 12px; font-size:12px; line-height:17px; }
+.detail-overlay .venta-activity-events article { gap:8px; padding-bottom:14px; margin-bottom:14px; }
+.detail-overlay .venta-activity-events header { overflow-wrap:anywhere; }
+.detail-overlay .venta-activity-events p { font-size:12px; line-height:18px; }
+.detail-overlay .crm-button { font-size:12px; padding-inline:12px; }
+.detail-overlay .venta-drawer-footer { min-height:56px; padding:12px 18px; gap:10px; }
+@media (max-width:700px) {
+  .detail-overlay .venta-detail-header { padding:14px; }
+  .detail-overlay .venta-detail-title { gap:8px; }
+  .detail-overlay .venta-detail-title h1 { font-size:18px; line-height:24px; }
+  .detail-overlay .venta-detail-tabs { padding:0 12px; }
+  .detail-overlay .venta-detail-tabs button { flex:1; min-width:0; padding-inline:6px; }
+  .detail-overlay .venta-detail-body { padding:14px; }
+  .detail-overlay .venta-client-grid { grid-template-columns:minmax(0,1fr); }
+  .detail-overlay .venta-client-name { gap:12px; }
+  .detail-overlay .venta-client-avatar { width:48px; height:48px; font-size:20px; }
+  .detail-overlay .venta-drawer-footer { padding:10px 14px; gap:8px; }
+}
+
+@media (max-width:1600px) {
+  :root { --crm-gutter:17px; }
+  .seguimiento-kpis { gap:14px; }
+  .seguimiento-kpi, .seguimiento-kpi:nth-child(n+3) { gap:10px; padding:10px; }
+  .seguimiento-search { width:220px; }
+}
+@media (max-width:1100px) {
+  :root { --crm-sidebar-width:64px; --crm-gutter:14px; }
+  .seguimiento-kpis { grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+}
+@media (max-width:640px) {
+  :root { --crm-gutter:10px; --crm-table-density:1; }
+  .seguimiento-kpis { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .seguimiento-kpi, .seguimiento-kpi:nth-child(n+3) { min-height:112px; height:auto; padding:10px; gap:6px; }
+  .seguimiento-search { width:min(265px,calc(100vw - 64px - 2 * var(--crm-gutter))); height:32px; }
+  .seguimiento-toolbar .crm-button { height:32px; }
+  .seguimiento-table tbody td { height:46px; }
+  .seguimiento-table, .crm-order-link, .crm-plan-cell, .crm-edit-cell, .crm-plain-cell, .seguimiento-status { font-size:12px; line-height:15px; }
+  .seguimiento-status { min-height:45px; }
+  .seguimiento-pagination { height:auto; min-height:44px; padding:8px; }
+  .crm-filter-panel .crm-panel-heading { flex-wrap:wrap; }
+  .crm-filter-panel .crm-panel-heading h2 { flex-basis:100%; }
+  .crm-filter-panel .crm-plan-list { height:156px; }
+  .crm-sort-panel .crm-sort-row { grid-template-columns:minmax(0,1fr) 120px 28px; }
+}
+@media (max-height:480px) {
+  .crm-filter-panel .crm-plan-list { max-height:120px; }
+}
+
+/* Custom toolbar lists match field density, without native browser menus. */
+.crm-dropdown-toolbar .crm-dropdown-trigger { height:28px; font-size:12px; line-height:17px; }
+.crm-status-menu > button { justify-content:center; }
+.seguimiento-kpi-count { position:relative; }
+.seguimiento-kpi-count > span { display:inline-block; }
+.crm-button, .crm-advisor small, .crm-column-value { transition:color 120ms ease-out, background-color 120ms ease-out; }
+@media (prefers-reduced-motion:reduce) {
+  .crm-button, .crm-advisor small, .crm-column-value { transition:none; }
+}

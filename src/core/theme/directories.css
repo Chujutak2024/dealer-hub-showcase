@@ -1,0 +1,25 @@
+.crm-directory-page { min-height:100dvh; background:var(--crm-workspace); padding:28px; }
+
+.crm-directory-content { border:1px solid var(--crm-line); border-radius:10px; background:var(--crm-white); min-width:0; overflow:hidden; }
+.crm-directory-content .crm-data-table { width:100%; min-width:780px; }
+.crm-directory-content .crm-data-table th,.crm-directory-content .crm-data-table td { padding:14px 16px; text-align:left; }
+.crm-directory-footer { display:flex; align-items:center; justify-content:flex-end; gap:12px; padding:18px 0; font-size:13px; }
+.crm-directory-form { padding:20px 24px; max-height:75dvh; overflow:auto; }
+.crm-directory-form .crm-form-grid { gap:18px 16px; }
+.crm-directory-form .crm-form-footer { padding:24px 0 0; }
+.crm-directory-form fieldset { border:0; margin:24px 0 0; padding:0; }
+.crm-directory-form legend { margin-bottom:16px; font-size:15px; font-weight:600; }
+.crm-directory-actions { display:flex; gap:8px; align-items:center; flex-wrap:wrap; }
+.crm-directory-state { padding:36px; text-align:center; }
+@media(max-width:700px) { .crm-directory-page { padding:16px; }  .crm-directory-form { padding:16px; } }
+
+/* Workspace content; its header is composed by CrmPageHeader. */
+.crm-directory-page.is-workspace { padding:0; background:var(--crm-bg); }
+
+.crm-directory-page.is-workspace .crm-directory-content { margin:18px 24px 36px; border-radius:6px; }
+.crm-directory-page.is-workspace .crm-directory-content .crm-data-table :is(th,td) { padding:3px 10px; }
+@media(max-width:700px) {
+
+ .crm-directory-page.is-workspace .crm-directory-content { margin:14px; }
+
+}

@@ -1,0 +1,45 @@
+/* Compact illustrated metrics. Each consumer retains its own dimensions and type scale. */
+.crm-metric-card {
+  --crm-metric-bg:var(--crm-status-info-bg);
+  --crm-metric-ink:var(--crm-status-ink);
+  --crm-metric-shadow:var(--crm-metric-selection,0 0 0 0 transparent),var(--crm-metric-elevation,0 0 0 0 transparent);
+  position:relative; isolation:isolate; overflow:hidden;
+  font-family:var(--font-inter); text-align:left; cursor:pointer;
+  background:var(--crm-metric-bg); color:var(--crm-metric-ink);
+  box-shadow:var(--crm-metric-shadow);
+  transition:box-shadow var(--crm-motion-panel) var(--crm-ease-out);
+}
+.crm-metric-card[data-tone=pending] { --crm-metric-bg:var(--crm-status-neutral-bg); --crm-metric-ink:var(--crm-ink); }
+.crm-metric-card[data-tone=delivery] { --crm-metric-bg:var(--crm-status-warning-bg); }
+.crm-metric-card[data-tone=active] { --crm-metric-bg:var(--crm-status-success-bg); }
+.crm-metric-card[data-tone=cancelled] { --crm-metric-bg:var(--crm-status-danger-bg); }
+.crm-metric-card.seguimiento-kpi { background:var(--crm-metric-bg); border-color:var(--crm-metric-bg); box-shadow:var(--crm-metric-shadow); flex-direction:row; }
+.crm-metric-card .crm-metric-card-copy { position:relative; z-index:1; display:flex; flex-direction:column; gap:2px; color:var(--crm-metric-ink); min-width:0; max-width:calc(100% - 42px); }
+:where(.crm-metric-card-label) { font-size:12px; line-height:16px; font-weight:400; }
+:where(.crm-metric-card-value) { font-size:22px; line-height:26px; font-weight:600; font-variant-numeric:tabular-nums; }
+.crm-metric-card-illustration { position:absolute; right:0; bottom:-12px; width:min(74px,32%); height:84px; color:var(--crm-metric-ink); pointer-events:none; }
+.crm-metric-artwork { display:block; width:100%; height:100%; overflow:visible; }
+.crm-metric-card[aria-pressed=true] { --crm-metric-selection:inset 0 0 0 2px var(--crm-metric-ink); }
+.crm-metric-card:focus-visible { outline:2px solid var(--crm-focus); outline-offset:2px; transform:none!important; }
+.crm-metric-card:focus-visible .crm-metric-card-illustration { transform:none!important; }
+.crm-metric-card:disabled { cursor:not-allowed; opacity:.55; }
+@media (hover:hover) and (pointer:fine) {
+  .crm-metric-card:hover:enabled { --crm-metric-elevation:var(--crm-shadow-control); }
+}
+@media (prefers-reduced-motion:reduce) {
+  .crm-metric-card { transition:none; transform:none!important; }
+  .crm-metric-card-illustration { transform:none!important; }
+}
+
+/* Variante suave: conserva los colores semánticos y el movimiento compartido. */
+.crm-metric-card[data-appearance="soft"] { --crm-metric-accent:var(--crm-status-info-bg); --crm-metric-ink:var(--crm-ink); display:flex; align-items:center; justify-content:flex-start; gap:14px; background:color-mix(in srgb,var(--crm-metric-accent) 9%,var(--crm-white)); border-color:transparent; text-align:left; }
+.crm-metric-card[data-appearance="soft"][data-tone="pending"] { --crm-metric-accent:var(--crm-muted); }
+.crm-metric-card[data-appearance="soft"][data-tone="delivery"] { --crm-metric-accent:var(--crm-status-warning-bg); }
+.crm-metric-card[data-appearance="soft"][data-tone="active"] { --crm-metric-accent:var(--crm-status-success-bg); }
+.crm-metric-card[data-appearance="soft"][data-tone="cancelled"] { --crm-metric-accent:var(--crm-status-danger-bg); }
+article.crm-metric-card[data-appearance="soft"] { cursor:default; }
+.crm-metric-card-icon { display:grid; place-items:center; flex:none; width:42px; height:42px; border-radius:12px; background:color-mix(in srgb,var(--crm-metric-accent) 12%,transparent); color:var(--crm-metric-accent); }
+.crm-metric-card[data-appearance="soft"][data-tone="pending"] .crm-metric-card-icon { color:var(--crm-ink); }
+.crm-metric-card[data-appearance="soft"] .crm-metric-card-copy { max-width:none; gap:8px; }
+.crm-metric-card[data-appearance="soft"] .crm-metric-card-illustration { right:-5px; bottom:-10px; width:76px; height:76px; opacity:.12; color:var(--crm-metric-accent); }
+.crm-metric-card[data-appearance="soft"] .crm-metric-card-illustration > svg { width:100%; height:100%; }

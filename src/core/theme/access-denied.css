@@ -1,0 +1,87 @@
+.crm-access-denied-page {
+  container-type: inline-size;
+  box-sizing: border-box;
+  min-width: 0;
+  min-height: 100dvh;
+  padding: 24px;
+  display: grid;
+  font-family: var(--font-inter);
+}
+.crm-access-denied {
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(24px, 4cqw, 64px);
+  width: 100%;
+  max-width: 1480px;
+  margin-inline: auto;
+  padding: clamp(28px, 6cqw, 88px);
+  border: 1px solid var(--crm-line);
+  border-radius: 12px;
+  background: var(--crm-white);
+  color: var(--crm-ink);
+}
+.crm-access-denied-copy { min-width: 0; max-width: 560px; }
+.crm-access-denied-icon {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 12px;
+  color: var(--crm-status-danger-bg);
+  background: color-mix(in srgb, var(--crm-status-danger-bg) 12%, var(--crm-white));
+}
+.crm-access-denied h1 {
+  margin: 20px 0 16px;
+  color: var(--crm-heading-color);
+  font-family: var(--crm-heading-family);
+  font-size: clamp(26px, 2.9cqw, 38px);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -.025em;
+  text-wrap: balance;
+}
+.crm-access-denied-copy p {
+  max-width: 46ch;
+  margin: 0;
+  color: var(--crm-muted);
+  font-size: clamp(15px, 1.4cqw, 18px);
+  line-height: 1.65;
+  text-wrap: pretty;
+}
+.crm-access-denied-copy .crm-access-denied-return {
+  min-height: 44px;
+  height: auto;
+  max-width: 100%;
+  margin-top: 30px;
+  padding: 12px 20px;
+  font-size: 14px;
+  line-height: 20px;
+  white-space: normal;
+}
+.crm-access-denied-return svg { flex: none; }
+.crm-access-denied-art { position: relative; isolation: isolate; min-width: 0; }
+.crm-access-denied-art::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 8% 0 5%;
+  border-radius: 48% 52% 40% 60%;
+  background: color-mix(in srgb, var(--crm-selected) 65%, var(--crm-white));
+}
+.crm-access-denied-art img { display: block; width: 100%; height: auto; }
+@container (max-width: 740px) {
+  .crm-access-denied {
+    grid-template-columns: minmax(0, 1fr);
+    align-content: center;
+    gap: 28px;
+    padding: 32px 24px;
+  }
+  .crm-access-denied-copy { max-width: 540px; }
+  .crm-access-denied h1 { font-size: clamp(24px, 5cqw, 32px); }
+  .crm-access-denied-art { width: min(100%, 300px); justify-self: center; }
+}
+@media (max-width: 520px) {
+  .crm-access-denied-page { padding: 12px; }
+}

@@ -1,0 +1,24 @@
+/* Opt-in editable tables: the cell owns one focus frame, including nested controls. */
+.crm-cell-focus-table tbody td[data-column-id]:is(:focus-visible,:focus-within,.is-active-cell,.is-editing-cell) {
+  outline:none;
+  box-shadow:none;
+}
+.crm-cell-focus-table tbody td[data-column-id]:is(:focus-visible,:focus-within,.is-active-cell,.is-editing-cell):not(:has([data-cell-action]:focus-visible))::after {
+  content:'';
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  z-index:3;
+  box-shadow:inset 0 0 0 2px var(--crm-cell-focus-color,var(--crm-focus));
+}
+.crm-cell-focus-table tbody td[data-column-id].is-error-cell { --crm-cell-focus-color:var(--crm-status-danger-bg); }
+.crm-cell-focus-table tbody td[data-column-id] :is(button,a,input,select,textarea,[tabindex]):not([data-cell-action]):focus-visible {
+  outline:none;
+  box-shadow:none;
+}
+.crm-cell-focus-table tbody td[data-column-id] button[aria-expanded="true"]:not([data-cell-action]) { outline:none; }
+/* Independent actions retain their own keyboard focus instead of highlighting the cell too. */
+.crm-cell-focus-table tbody td[data-column-id] [data-cell-action]:focus-visible {
+  outline:2px solid var(--crm-focus);
+  outline-offset:0;
+}

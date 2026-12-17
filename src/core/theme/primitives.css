@@ -1,0 +1,213 @@
+/* Shared controls, focus, elevation and interaction policy. */
+::selection { background: var(--crm-selected); color: var(--crm-ink); }
+input,textarea { caret-color: var(--crm-blue); }
+:where(button,a,input,select,textarea,[tabindex]):focus-visible { outline: 2px solid var(--crm-focus); outline-offset: 2px; scroll-margin: 80px 12px; }
+/* Composite search fields own the focus border; don't draw a second rectangle inside. */
+:where(.crm-search-field,.crm-filter-search,.seguimiento-search,.prod-search):focus-within { border-color: var(--crm-focus); }
+:where(.crm-search-field,.crm-filter-search,.seguimiento-search,.prod-search) input:focus-visible { outline: none; box-shadow: none; }
+.crm-input,.crm-native-select,.crm-textarea { font: inherit; color: inherit; }
+.crm-input::placeholder,.crm-textarea::placeholder { color: var(--crm-muted); opacity: 1; }
+.crm-button,button[data-motion-control],.crm-nav-item,.crm-rail-item,.crm-team-link,.crm-campaign,.prod-team-shortcut { transition: background-color var(--crm-motion-fast) var(--crm-ease-out),color var(--crm-motion-fast) var(--crm-ease-out),border-color var(--crm-motion-fast) var(--crm-ease-out); }
+.crm-summary-card { transition:background-color var(--crm-motion-fast) var(--crm-ease-out); }
+.crm-button { min-height: 32px; min-width: 24px; }
+.crm-button:disabled { opacity: .55; }
+.crm-button-danger { color: #a61c32; background: #fff1f3; border-color:#e7a4b0; }
+.crm-button.crm-button-danger-solid { color:var(--crm-white); background:var(--crm-status-danger-bg); border-color:var(--crm-status-danger-bg); }
+.crm-button-ghost { border-color:transparent; background:transparent; }
+.crm-button-small { min-height:28px; padding:4px 8px; }
+.crm-button-icon { width:32px; padding:0; }
+.crm-search-field { display:flex; align-items:center; gap:8px; min-width:0; }
+.crm-search-field input { flex:1; min-width:0; background:transparent; }
+.crm-feedback { margin:24px; display:grid; gap:16px; }
+.crm-feedback h2 { font-weight:600; font-size:20px; }
+.crm-route-loading { padding:24px; color:var(--crm-muted); }
+.crm-popover,.crm-context-tooltip { box-shadow:var(--crm-shadow-popover); }
+.crm-dialog { box-shadow:var(--crm-shadow-dialog); }
+.crm-skip-link { position:fixed; top:8px; left:8px; z-index:500; transform:translateY(-200%); padding:8px 12px; background:var(--crm-white); color:var(--crm-blue); border:1px solid var(--crm-line); border-radius:6px; }
+.crm-skip-link:focus { transform:none; }
+.crm-button-spinner { width:14px;height:14px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:crm-spin .65s linear infinite; }
+@keyframes crm-spin { to { transform:rotate(360deg); } }
+@media (hover:hover) and (pointer:fine) {
+  .crm-summary-card:hover { background-color:var(--crm-selected); }
+  .crm-button:not(:disabled):hover,button[data-motion-control]:not(:disabled):hover { background-color:var(--crm-selected); }
+  .crm-button-primary:not(:disabled):hover { background-color:var(--crm-primary-hover); color:var(--crm-on-blue-hover); }
+  .crm-button.crm-button-danger-solid:not(:disabled):hover { background-color:color-mix(in srgb,var(--crm-status-danger-bg) 86%,black); }
+  .crm-button:not(:disabled):active:not(:focus-visible),button[data-motion-control]:not(:disabled):active:not(:focus-visible) { transform:scale(.98); }
+}
+@media (pointer:coarse) { .crm-button,.crm-nav-item,.crm-team-link,.prod-team-shortcut { min-height:44px; } }
+@media (prefers-reduced-motion:reduce) {
+  *,*::before,*::after { animation-duration:.01ms!important; animation-iteration-count:1!important; transition-duration:0s!important; scroll-behavior:auto!important; }
+  .crm-button:active,button[data-motion-control]:active { transform:none!important; }
+}
+
+.crm-standard-option[aria-selected="true"],.crm-standard-option:focus-visible { background:var(--crm-selected);color:var(--crm-blue); }
+.crm-dropdown-trigger[aria-expanded="true"] { border-color:var(--crm-blue); }
+.crm-dropdown-trigger[aria-invalid="true"] { border-color:#c32945; }
+
+/* Curated wallpaper themes: scoped ONLY to the main workspace (.crm-app-main), leaving sidebar-menu independent. */
+html[data-crm-wallpaper] .crm-app-main {
+  --crm-workspace: transparent;
+  --crm-bg: color-mix(in srgb, var(--crm-white) 52%, transparent);
+  --crm-surface: color-mix(in srgb, var(--crm-white) 76%, transparent);
+  background-image:
+    linear-gradient(180deg, color-mix(in srgb, var(--crm-white) 8%, transparent), color-mix(in srgb, var(--crm-white) 14%, transparent)),
+    var(--crm-wallpaper-url);
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  background-repeat: no-repeat;
+}
+html[data-crm-wallpaper][data-crm-wallpaper-tone="oscuro"] .crm-app-main {
+  --crm-bg: color-mix(in srgb, var(--crm-white) 68%, transparent);
+  --crm-surface: color-mix(in srgb, var(--crm-white) 84%, transparent);
+}
+html[data-crm-wallpaper] .crm-app-main > * {
+  background: transparent;
+}
+html[data-crm-wallpaper] .crm-app-main :is(.seguimiento-page, .seguimiento-fixed-kpis, .crm-directory-page, .crm-directory-page.is-workspace, .personal-view-asistencias .crm-directory-page.is-workspace, .personal-view-asistencias .crm-directory-page.is-workspace .crm-directory-content, .personal-view-calendario .crm-directory-page.is-workspace, .personal-view-calendario .crm-directory-page.is-workspace .crm-directory-content, .crm-form-page, .coverage-page, .cob-page, .cob-history-view, .crm-page-tabs, .crm-table-bottom-scroll, .calendar-toolbar) {
+  background: transparent;
+}
+html[data-crm-wallpaper] .crm-app-main :is(.crm-page-header, .crm-pinned-header, .seguimiento-header) {
+  background: color-mix(in srgb, var(--crm-white) 74%, transparent);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+html[data-crm-wallpaper] .crm-app-main :is(.crm-card, .crm-directory-content, .seguimiento-table-card, .seguimiento-pagination, .crm-table-shell, .crm-table-group, .cob-console, .calendar-shell, .calendar-grid, .common-calendar-board, .personal-attendance-board, .coverage-panel) {
+  background: var(--crm-surface);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+html[data-crm-wallpaper] .crm-app-main :is(.personal-attendance-board, .common-calendar-board) {
+  border-radius: 6px;
+  overflow: hidden;
+}
+html[data-crm-wallpaper] .crm-app-main :is(.crm-table-group-heading, .crm-table-group-summary > div, .personal-attendance-controls, .personal-attendance-footer, .common-calendar-week, .common-calendar-day:not([data-selected]), .common-calendar-day[data-empty], .calendar-list-view .calendar-events-table tr.calendar-list-item td) {
+  background: transparent;
+}
+html[data-crm-wallpaper] .crm-app-main .common-calendar-day[data-selected] {
+  background: color-mix(in srgb, var(--crm-selected) 78%, transparent);
+}
+html[data-crm-wallpaper] .crm-app-main .common-calendar-day[data-rest]:not([data-holiday]) {
+  background: repeating-linear-gradient(135deg, transparent, transparent 7px, color-mix(in srgb, var(--crm-ink) 4%, transparent) 7px, color-mix(in srgb, var(--crm-ink) 4%, transparent) 12px);
+}
+/* Global CrmDataTable surface: applies uniformly to EVERY table across all modules regardless of local wrappers. */
+html[data-crm-wallpaper] .crm-app-main :is(.crm-table-scroll-shell, .crm-table-pagination) {
+  background-color: var(--crm-white);
+  background-image:
+    linear-gradient(180deg, var(--crm-surface), var(--crm-surface)),
+    linear-gradient(180deg, color-mix(in srgb, var(--crm-white) 8%, transparent), color-mix(in srgb, var(--crm-white) 14%, transparent)),
+    var(--crm-wallpaper-url);
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  background-repeat: no-repeat;
+}
+html[data-crm-wallpaper] .crm-app-main .crm-table-bottom-scroll {
+  background: color-mix(in srgb, var(--crm-white) 58%, transparent);
+}
+html[data-crm-wallpaper] .crm-app-main :is(.cob-inbox, .cob-inbox-header, .cob-inbox-controls, .cob-inbox-item:not([aria-current="true"]), .coverage-map, .coverage-page .leaflet-container) {
+  background: transparent;
+}
+html[data-crm-wallpaper] .crm-app-main .cob-search.crm-search-field {
+  background: color-mix(in srgb, var(--crm-white) 72%, transparent);
+}
+/* Level 2 (Reading & editing focus): crisp high-contrast surface like Gmail's open message pane. */
+html[data-crm-wallpaper] .crm-app-main :is(.cob-case, .cob-case-empty) {
+  background: color-mix(in srgb, var(--crm-white) 96%, transparent);
+}
+html[data-crm-wallpaper] .crm-app-main .profile-hero {
+  background-color: color-mix(in srgb, var(--crm-white) 90%, transparent);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-color: color-mix(in srgb, var(--crm-white) 62%, var(--crm-line));
+}
+html[data-crm-wallpaper] .crm-app-main .profile-card {
+  background: color-mix(in srgb, var(--crm-white) 94%, transparent);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+html[data-crm-wallpaper] .crm-app-main .cob-case-header {
+  background: transparent;
+}
+html[data-crm-wallpaper] .crm-app-main .cob-history.cob-history-card {
+  background: var(--crm-white);
+}
+html[data-crm-wallpaper] .crm-app-main .seguimiento-table-heading,
+html[data-crm-wallpaper] .crm-app-main .seguimiento-table :is(thead th, tbody td),
+html[data-crm-wallpaper] .crm-app-main .crm-data-table.crm-data-table thead th {
+  background: transparent;
+}
+html[data-crm-wallpaper] .crm-app-main .crm-data-table.crm-data-table :is(tbody, tfoot) > tr > :is(td, th) {
+  background-color: var(--crm-cell-tone, transparent);
+}
+/* Sticky/pinned columns paint the same viewport-fixed wallpaper + frosted white tint: 100% opaque to scrolled cells, zero white seam! */
+html[data-crm-wallpaper] .crm-app-main .seguimiento-table :is(.crm-check-cell, .crm-identity-cell),
+html[data-crm-wallpaper] .crm-app-main .crm-data-table.crm-data-table[data-pinned-column="1"] tr > :first-child,
+html[data-crm-wallpaper] .crm-app-main .crm-data-table.crm-data-table[data-pinned-column="2"] tr > :first-child,
+html[data-crm-wallpaper] .crm-app-main .crm-data-table.crm-data-table[data-pinned-column="2"] tr > :nth-child(2),
+html[data-crm-wallpaper] .crm-app-main .crm-data-table.personal-admin-matrix .personal-attendance-summary {
+  background-color: var(--crm-white);
+  background-image:
+    linear-gradient(180deg, var(--crm-surface), var(--crm-surface)),
+    linear-gradient(180deg, color-mix(in srgb, var(--crm-white) 8%, transparent), color-mix(in srgb, var(--crm-white) 14%, transparent)),
+    var(--crm-wallpaper-url);
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  background-repeat: no-repeat;
+}
+html[data-crm-wallpaper] .crm-app-main .crm-data-table.crm-data-table tbody tr:hover > :is(td, th),
+html[data-crm-wallpaper] .crm-app-main .seguimiento-table tbody tr:hover > td {
+  background-color: color-mix(in srgb, var(--crm-selected) 68%, transparent);
+}
+html[data-crm-wallpaper] .crm-app-main .seguimiento-table tbody tr:hover > :is(.crm-check-cell, .crm-identity-cell),
+html[data-crm-wallpaper] .crm-app-main .crm-data-table.crm-data-table[data-pinned-column="1"] tbody tr:hover > :first-child,
+html[data-crm-wallpaper] .crm-app-main .crm-data-table.crm-data-table[data-pinned-column="2"] tbody tr:hover > :first-child,
+html[data-crm-wallpaper] .crm-app-main .crm-data-table.crm-data-table[data-pinned-column="2"] tbody tr:hover > :nth-child(2),
+html[data-crm-wallpaper] .crm-app-main .crm-data-table.personal-admin-matrix tbody tr:hover > .personal-attendance-summary {
+  background-image:
+    linear-gradient(180deg, color-mix(in srgb, var(--crm-selected) 82%, var(--crm-white)), color-mix(in srgb, var(--crm-selected) 82%, var(--crm-white))),
+    var(--crm-wallpaper-url);
+}
+.crm-tone-icon {
+  --crm-tone-bg: var(--crm-blue);
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  padding: 0;
+  border: 0;
+  background: var(--crm-tone-bg);
+  color: var(--crm-status-ink);
+  line-height: 1;
+}
+.crm-tone-icon[data-tone="info"] { --crm-tone-bg: var(--crm-primary-fill); color:var(--crm-on-blue); }
+.crm-tone-icon[data-tone="success"] { --crm-tone-bg: var(--crm-status-success-bg); }
+.crm-tone-icon[data-tone="warning"] { --crm-tone-bg: var(--crm-status-warning-bg); }
+.crm-tone-icon[data-tone="danger"] { --crm-tone-bg: var(--crm-status-danger-bg); }
+.crm-tone-icon[data-tone="neutral"] { --crm-tone-bg: var(--crm-muted); }
+.crm-tone-icon[data-size="sm"] { width: 18px; height: 18px; border-radius: 5px; }
+.crm-tone-icon[data-size="md"] { width: 24px; height: 24px; border-radius: 6px; }
+.crm-tone-icon[data-size="lg"] { width: 36px; height: 36px; border-radius: 10px; }
+.crm-tone-icon[data-shape="circle"] { border-radius: 999px; }
+.crm-tone-icon.is-interactive { cursor: pointer; transition: background-color var(--crm-motion-fast) var(--crm-ease-out), transform var(--crm-motion-fast) var(--crm-ease-out); }
+.crm-tone-icon.is-interactive:disabled { opacity: .55; cursor: not-allowed; }
+.crm-tone-icon.is-interactive:hover:not(:disabled) { background: color-mix(in srgb, var(--crm-tone-bg) 88%, black); }
+.crm-tone-icon.is-interactive:active:not(:disabled) { transform: scale(.96); }
+.crm-toasts { position:fixed; top:16px; right:24px; z-index:400; display:grid; gap:8px; width:min(420px,calc(100vw - 32px)); pointer-events:none; }
+.crm-toast { display:flex; align-items:center; gap:12px; padding:12px 14px; background:var(--crm-white); border:1px solid var(--crm-line); border-radius:10px; box-shadow:var(--crm-shadow-popover); color:var(--crm-ink); font-size:13px; pointer-events:auto; transition:opacity 160ms var(--crm-ease-out),transform 160ms var(--crm-ease-out); }
+.crm-toast>span { flex:1; }
+.crm-toast>svg { color:var(--crm-blue);flex:none; }
+.crm-toast[data-tone="error"]>svg { color:#c32945; }
+.crm-toast[data-tone="success"]>svg { color:#087f46; }
+@starting-style { .crm-toast { opacity:0;transform:translateY(-6px); } }
+@media(prefers-reduced-motion:reduce) { .crm-toast { transform:none; } }
+@media(max-width:680px) { .crm-feedback { margin:16px; } .crm-popover { max-width:calc(100vw - 24px); } }
+
+.crm-avatar { display:inline-grid;place-items:center;flex:none; }
+.crm-avatar>img { width:100%;height:100%;object-fit:cover;border-radius:inherit;min-width:0;min-height:0; }
+.crm-rail-item.is-active > span,.crm-nav-active > span { color:var(--crm-nav-selected-label); }
+.crm-cell-avatar,.prod-avatar { color:var(--crm-blue-ink); }
+.crm-team-link > span { color:var(--crm-nav-team-detail); }
+.crm-badge { white-space:nowrap; }
+.crm-app-layout :is(.crm-input,.crm-textarea,.crm-native-select):focus-visible,.crm-dialog :is(.crm-input,.crm-textarea,.crm-native-select):focus-visible,.crm-popover :is(.crm-input,.crm-textarea,.crm-native-select):focus-visible { outline:2px solid var(--crm-focus);outline-offset:2px; }
+.crm-app-layout :is(.crm-search-field,.prod-search,.seguimiento-search) input:focus-visible,.crm-popover .crm-search-field input:focus-visible { outline:none;box-shadow:none; }

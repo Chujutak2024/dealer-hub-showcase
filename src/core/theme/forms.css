@@ -1,0 +1,104 @@
+/* Shared support-screen forms, extracted from the approved Registrar venta layout. */
+.crm-form-section { border:1px solid var(--crm-line); border-radius:10px; background:white; padding:28px; min-width:0; }
+.crm-form-section-heading { display:flex; gap:16px; align-items:center; margin-bottom:24px; }
+.crm-form-section-heading > svg { flex:none; color:var(--crm-blue); width:20px; height:20px; }
+.crm-form-section-heading h2 { font-size:18px; font-weight:600; line-height:24px; margin:0; }
+.crm-form-section-heading p { font-size:12px; color:var(--crm-muted); line-height:18px; margin:4px 0 0; }
+.crm-form-grid { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:24px 16px; }
+.crm-form-grid-three { grid-template-columns:repeat(3,minmax(0,1fr)); }
+.crm-form-field { display:flex; flex-direction:column; min-width:0; gap:8px; color:var(--crm-muted); font-size:13px; line-height:18px; }
+.crm-form-field em { color:#e2445c; font-style:normal; }
+.crm-form-field .crm-input { width:100%; min-width:0; height:36px; padding:0 12px; background:white; font:inherit; color:var(--crm-ink); border:1px solid var(--crm-subtle); border-radius:6px; }
+.crm-form-field .crm-input:focus-visible { border-color:var(--crm-blue); outline:2px solid var(--crm-focus); outline-offset:2px; }
+.crm-form-field.has-error .crm-input { border-color:#e2445c; }
+.crm-form-hint { color:var(--crm-muted); font-size:11px; line-height:16px; }
+.crm-form-error { color:#e2445c; font-size:12px; line-height:17px; }
+@media(max-width:700px) { .crm-form-grid,.crm-form-grid-three { grid-template-columns:minmax(0,1fr); gap:20px; } }
+.crm-form-page { min-height:100dvh; background:var(--crm-workspace); }
+.crm-form-header { min-height:56px; padding:8px 28px; background:white; border-bottom:1px solid var(--crm-line); display:flex; align-items:center; justify-content:space-between; gap:16px; font-size:12px; color:var(--crm-muted); }
+.crm-form-header .crm-button { width:160px; height:36px; color:var(--crm-ink); }
+.crm-form-body { width:min(900px,calc(100% - 56px)); margin:28px auto 0; padding-bottom:108px; display:flex; flex-direction:column; gap:20px; }
+.crm-form-intro p { font-size:12px; color:var(--crm-muted); line-height:18px; margin:4px 0 0; }
+.crm-form-intro-row { display:flex; gap:16px; align-items:center; }
+.crm-form-icon { display:grid; place-items:center; background:var(--crm-selected); color:var(--crm-blue); border-radius:10px; width:42px; height:42px; flex:none; font-size:28px; }
+.crm-form-intro h1 { font-size:24px; font-weight:600; line-height:30px; margin:0; }
+.crm-form-intro-row > .crm-button { margin-left:auto; width:148px; height:36px; flex:none; }
+.crm-form-footer { display:flex; align-items:center; justify-content:flex-end; gap:12px; padding:8px 28px; }
+.crm-form-footer > .crm-button { height:36px; min-width:104px; }
+.crm-form-footer > .crm-button-primary { min-width:148px; }
+.crm-form-footer.has-errors { position:sticky; bottom:0; background:white; border:1px solid var(--crm-line); margin:0 -28px; padding:16px 28px; border-radius:6px; z-index:5; }
+.crm-form-validation { display:flex; align-items:center; gap:12px; flex:1; font-size:13px; }
+@media(max-width:700px) {
+ .crm-form-header { padding:12px 16px; flex-wrap:wrap; }
+}
+@media(max-width:700px) { .crm-form-header .crm-button { width:auto; }
+}
+@media(max-width:700px) {
+ .crm-form-body { width:calc(100% - 32px); margin-top:16px; gap:16px; }
+}
+@media(max-width:700px) {
+ .crm-form-intro-row { gap:12px; flex-wrap:wrap; }
+}
+@media(max-width:700px) { .crm-form-intro-row > div { flex:1; min-width:0; }
+}
+@media(max-width:700px) {
+ .crm-form-intro h1 { font-size:20px; }
+}
+@media(max-width:700px) { .crm-form-intro-row > .crm-button { margin-left:0; width:100%; }
+}
+@media(max-width:700px) {
+ .crm-form-footer { padding:8px 0; flex-wrap:wrap; }
+}
+@media(max-width:700px) { .crm-form-footer.has-errors { margin:0 -16px; padding:12px 16px; }
+}
+@media(max-width:700px) { .crm-form-validation { flex-basis:100%; flex-wrap:wrap; }
+}
+.crm-form-header { min-height:48px; padding:8px 20px; }
+.crm-form-header .crm-button { width:128px; height:32px; font-size:12px; }
+.crm-form-body { width:min(720px,calc(100% - 40px)); margin-top:20px; padding-bottom:48px; gap:16px; }
+.crm-form-page .crm-form-section { padding:20px; }
+.crm-form-page .crm-form-section-heading { gap:12px; margin-bottom:16px; }
+.crm-form-page .crm-form-section-heading h2 { font-size:16px; line-height:22px; }
+.crm-form-page .crm-form-section-heading p,.crm-form-intro p { font-size:11px; line-height:16px; }
+.crm-form-intro-row { gap:12px; }
+.crm-form-icon { width:36px; height:36px; border-radius:8px; }
+.crm-form-intro h1 { font-size:20px; line-height:26px; }
+.crm-form-intro-row > .crm-button { width:112px; height:32px; font-size:12px; }
+.crm-form-page .crm-form-grid { gap:16px 14px; }
+.crm-form-page :is(.venta-field,.crm-form-field) { gap:6px; font-size:12px; line-height:17px; }
+.crm-form-page :is(.venta-field,.crm-form-field) input,.crm-form-page :is(.venta-field,.crm-form-field) select,.crm-form-page .crm-dropdown-trigger { height:32px; font-size:12px; }
+.crm-form-page :is(.venta-field,.crm-form-field) textarea { min-height:80px; }
+.crm-form-footer { padding:8px 0; gap:10px; }
+.crm-form-footer > .crm-button { height:32px; min-width:96px; font-size:12px; }
+.crm-form-footer > .crm-button-primary { min-width:128px; }
+.crm-form-footer.has-errors { margin:0; padding:12px; }
+.crm-form-validation { font-size:12px; gap:8px; }
+.registrar-venta-page .crm-form-footer { position:sticky; bottom:0; z-index:5; margin:0; padding:12px; border:1px solid var(--crm-line); border-radius:6px; background:white; box-shadow:0 -4px 16px rgb(0 0 0 / 4%); }
+@media (max-width:640px) {
+  .crm-form-header { padding:10px 12px; gap:8px; }
+}
+@media (max-width:640px) {
+  .crm-form-body { width:calc(100% - 24px); margin-top:12px; }
+}
+@media (max-width:640px) {
+  .crm-form-page .crm-form-section { padding:14px; }
+}
+@media (max-width:640px) {
+  .crm-form-intro-row > .crm-button { width:100%; }
+}
+@media (max-width:640px) {
+  .crm-form-footer.has-errors { padding:10px; }
+}
+.crm-autocomplete{position:relative;width:100%;min-width:0}.crm-autocomplete-field{display:flex;align-items:center;gap:8px}.crm-autocomplete-field>.crm-input{flex:1;min-width:0}.crm-autocomplete-help{display:block;margin-top:6px;font-size:var(--crm-type-caption);color:var(--crm-muted)}.crm-autocomplete-popup{position:absolute;top:100%;left:0;right:0;z-index:var(--z-dropdown);margin-top:6px;padding:6px;background:var(--crm-white);border-radius:var(--crm-control-radius);box-shadow:var(--crm-shadow-popover)}.crm-autocomplete-options{max-height:280px;overflow-y:auto;overscroll-behavior:contain}.crm-autocomplete-option.crm-button{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:3px;width:100%;height:auto;min-height:48px;text-align:left;white-space:normal;border:0;box-shadow:none;padding:9px 10px}.crm-autocomplete-option[aria-selected=true]{background:var(--crm-selected);color:var(--crm-blue-ink)}.crm-autocomplete-option small{font-size:var(--crm-type-caption);color:var(--crm-muted);line-height:1.4}.crm-autocomplete-summary{padding:8px 10px;margin:0;font-size:var(--crm-type-caption);color:var(--crm-muted)}
+
+/* Shared compact inputs for settings, including appearance and account security. */
+.crm-input.crm-input-compact {
+  box-sizing:border-box; width:100%; min-width:0; min-height:36px; height:36px;
+  padding:7px 10px; border:1px solid var(--crm-subtle); border-radius:var(--crm-control-radius);
+  background:var(--crm-white); color:var(--crm-ink); font-size:13px; line-height:20px;
+}
+.crm-input.crm-input-compact:focus-visible { border-color:var(--crm-blue); outline:2px solid var(--crm-focus); outline-offset:2px; }
+.crm-input.crm-input-compact[aria-invalid=true] { border-color:var(--crm-status-danger-bg); }
+.crm-password-control { position:relative; min-width:0; }
+.crm-password-control .crm-input.crm-input-compact { padding-right:40px; }
+.crm-password-control .crm-button { position:absolute; top:2px; right:2px; width:32px; height:32px; min-height:32px; padding:0; }

@@ -1,0 +1,156 @@
+.crm-form-dialog-overlay .crm-dialog {
+  gap: 16px;
+  padding: 22px 24px 20px;
+  border-radius: 16px;
+  box-shadow: var(--crm-shadow-dialog);
+}
+.crm-form-dialog-header { display: flex; align-items: flex-start; gap: 12px; }
+.crm-form-dialog-heading { display: flex; align-items: flex-start; gap: 12px; flex: 1; min-width: 0; }
+.crm-form-dialog-icon {
+  flex: none;
+}
+.crm-form-dialog-overlay .crm-dialog h2 { font-size: 16px; line-height: 22px; font-weight: 600; }
+.crm-form-dialog-heading p { margin: 2px 0 0; color: var(--crm-muted); font-size: 13px; line-height: 18px; font-weight: 400; }
+.crm-form-dialog-header-actions { display: flex; align-items: center; gap: 6px; flex: none; }
+.crm-form-dialog-help-trigger.crm-button {
+  width: 32px;
+  min-width: 32px;
+  height: 32px;
+  padding: 0;
+  border-radius: 8px;
+  border: 1px solid var(--crm-line);
+  background: var(--crm-white);
+  color: var(--crm-blue);
+}
+.crm-form-dialog-help-trigger.crm-button:hover:enabled,
+.crm-form-dialog-help-trigger.crm-button.is-open {
+  background: var(--crm-primary-fill);
+  border-color: var(--crm-primary-border);
+  color: var(--crm-on-blue);
+}
+.crm-popover.crm-form-dialog-help-popover {
+  z-index: calc(var(--z-modal, 120) + 20);
+  padding: 14px 16px;
+  border-radius: 12px;
+  border: 1px solid var(--crm-line);
+  background: var(--crm-overlay-surface);
+  box-shadow: var(--crm-shadow-popover, 0 12px 28px rgba(15, 23, 42, 0.16));
+  display: grid;
+  gap: 6px;
+}
+.crm-form-dialog-help-popover strong { font-size: 13px; line-height: 18px; font-weight: 600; color: var(--crm-ink); }
+.crm-form-dialog-help-popover p { margin: 0; font-size: 12.5px; line-height: 18px; color: var(--crm-muted); }
+.crm-form-dialog-close.crm-button {
+  border: 1px solid var(--crm-line);
+  border-radius: 8px;
+  background: var(--crm-white);
+  width: 32px;
+  min-width: 32px;
+  height: 32px;
+  padding: 0;
+  color: #667085;
+}
+.crm-form-dialog-close.crm-button:hover:enabled { background: var(--crm-bg); color: var(--crm-ink); }
+.crm-form-dialog-notice {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin: 0;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: #e8f3ff;
+  color: var(--crm-ink);
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 400;
+}
+.crm-form-dialog-notice > svg { flex: none; margin-top: 1px; color: var(--crm-blue); }
+.crm-form-dialog-form, .crm-form-dialog-body { display: grid; gap: 14px; }
+.crm-form-dialog-overlay .crm-dialog.crm-drawer {
+  gap: 0;
+  padding: 0;
+  border-radius: 0;
+}
+.crm-form-dialog-overlay .crm-drawer > .crm-form-dialog-header {
+  padding: 20px 24px;
+  border-bottom: 1px solid var(--crm-line);
+}
+.crm-form-dialog-overlay .crm-drawer > :is(.crm-form-dialog-form, .crm-form-dialog-body),
+.crm-form-dialog-overlay .crm-drawer > .crm-form-dialog-form > .crm-form-dialog-body {
+  min-height: 0;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
+.crm-form-dialog-overlay .crm-form-field { color: var(--crm-ink); font-size: 13px; line-height: 18px; font-weight: 600; gap: 8px; }
+.crm-form-dialog-overlay .crm-form-field em { color: var(--crm-ink); }
+.crm-form-dialog-overlay :is(.crm-input, .crm-native-select, .crm-textarea, .crm-dropdown) {
+  width: 100%;
+  box-sizing: border-box;
+  border: 1px solid #d0d5dd;
+  border-radius: 8px;
+  background-color: var(--crm-white);
+  color: var(--crm-ink);
+  font-size: 14px;
+  font-weight: 400;
+}
+.crm-form-dialog-overlay :is(.crm-input, .crm-native-select) { height: 40px; padding: 0 12px; }
+.crm-form-dialog-overlay .crm-dropdown {
+  display: block;
+  border: 0;
+  background: transparent;
+}
+.crm-form-dialog-overlay .crm-dropdown-trigger {
+  width: 100%;
+  height: 40px;
+  padding: 0 12px;
+  border: 1px solid #d0d5dd;
+  border-radius: 8px;
+  background-color: var(--crm-white);
+  color: var(--crm-ink);
+  font-size: 14px;
+  font-weight: 400;
+  box-sizing: border-box;
+}
+.crm-form-dialog-overlay .crm-dropdown-trigger[aria-expanded="true"] {
+  border-color: var(--crm-blue);
+}
+.crm-form-dialog-overlay .crm-native-select {
+  appearance: none;
+  padding-right: 36px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23677085' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  background-size: 16px;
+}
+.crm-form-dialog-overlay .crm-native-select.is-placeholder { color: var(--crm-muted); }
+.crm-form-dialog-overlay .crm-native-select option { color: var(--crm-ink); }
+.crm-form-dialog-overlay .crm-textarea { min-height: 84px; padding: 10px 12px; resize: vertical; }
+.crm-form-dialog-hint { margin: 0; color: var(--crm-muted); font-size: 12px; line-height: 17px; font-weight: 400; }
+.crm-form-dialog-overlay [role='alert'] { margin: 0; color: #b42318; font-size: 13px; line-height: 18px; font-weight: 400; }
+.crm-form-dialog-overlay [role='alert'] .crm-button { margin-left: 8px; height: 28px; min-height: 28px; }
+.crm-form-dialog-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 4px; }
+.crm-form-dialog-actions > .crm-button { min-width: 108px; height: 40px; min-height: 40px; border-radius: 8px; padding: 0 16px; }
+.crm-form-dialog-actions > .crm-button-primary,
+.crm-form-dialog-actions > .crm-button-danger-solid { min-width: 148px; }
+@media (max-width: 520px) {
+  .crm-form-dialog-overlay .crm-dialog { padding: 16px; }
+  .crm-form-dialog-actions { flex-wrap: wrap; }
+  .crm-form-dialog-actions > .crm-button { flex: 1; min-width: 0; }
+}
+
+/* Compact 36px form density aligned with Perfil/Personal; scales to 44px on touch. */
+.crm-form-dialog-compact .crm-dialog { gap: 14px; padding: 18px 20px; border-radius: var(--radius-modal); }
+.crm-form-dialog-compact :is(.crm-input, .crm-native-select, .crm-dropdown-trigger) {
+  height: 36px; min-height: 36px; padding: 0 10px; border-radius: var(--crm-control-radius); font-size: 13px;
+}
+.crm-form-dialog-compact .crm-textarea { min-height: 72px; padding: 8px 10px; border-radius: var(--crm-control-radius); font-size: 13px; }
+.crm-form-dialog-compact .crm-form-field { gap: 6px; font-size: 13px; }
+.crm-form-dialog-compact .crm-form-dialog-actions > .crm-button { height: 36px; min-height: 36px; border-radius: var(--crm-control-radius); font-size: 13px; }
+.crm-form-dialog-overlay :is(input, textarea, button, select):focus-visible { scroll-margin-top: 72px; scroll-margin-bottom: 64px; }
+@media (pointer: coarse) {
+  .crm-form-dialog-compact :is(.crm-input, .crm-native-select, .crm-dropdown-trigger, .crm-form-dialog-actions > .crm-button) {
+    min-height: 44px; height: 44px;
+  }
+  .crm-form-dialog-close.crm-button, .crm-form-dialog-help-trigger.crm-button { width: 44px; min-width: 44px; height: 44px; }
+}

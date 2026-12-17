@@ -1,0 +1,15 @@
+/* Shared visual date contract. Business meaning and editing callbacks belong to the view. */
+.crm-date-chip.crm-date-chip { position:relative; display:inline-flex; align-items:center; justify-content:center; gap:6px; width:auto; max-width:100%; min-height:calc(26px / var(--crm-table-scale,1)); height:auto; padding:3px 10px; overflow:hidden; border:1px solid transparent; border-radius:14px; background:var(--crm-bg); color:var(--crm-ink); font-size:var(--crm-table-text,12px); font-weight:500; line-height:18px; white-space:nowrap; font-variant-numeric:tabular-nums; vertical-align:middle; }
+.crm-date-chip[data-tone=blue] { background:var(--crm-selected); color:var(--crm-blue-ink); }
+.crm-date-chip[data-tone=solid] { background:var(--crm-blue-ink); color:var(--crm-status-ink); }
+.crm-date-chip[data-tone=dark] { background:var(--crm-ink); color:var(--crm-status-ink); }
+.crm-date-chip[data-tone=success] { background:var(--crm-green-ink); color:var(--crm-status-ink); }
+.crm-date-chip[data-tone=muted] { background:var(--crm-line); color:var(--crm-muted); }
+.crm-date-chip[data-range] { min-width:150px; }
+.crm-date-chip-progress { position:absolute; inset:0 auto 0 0; background:var(--crm-blue-ink); pointer-events:none; }
+.crm-date-chip-label { position:relative; min-width:0; overflow:hidden; text-overflow:ellipsis; }
+.crm-date-chip > svg { position:relative; flex:none; }
+.crm-date-chip.is-editable { cursor:pointer; }
+.crm-date-chip.is-editable:hover:enabled { filter:brightness(.96); }
+.crm-date-chip.is-editable:focus-visible { outline:2px solid var(--crm-focus); outline-offset:2px; }
+.crm-date-chip:disabled { opacity:.6; cursor:default; }
