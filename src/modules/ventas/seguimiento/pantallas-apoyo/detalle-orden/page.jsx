@@ -35,11 +35,6 @@ const OPERACION_LABELS = Object.freeze({ LINEA_NUEVA: 'Línea nueva', PORTABILID
 const MODALIDAD_LABELS = Object.freeze({ CONTROL: 'Control', POSTPAGO: 'Postpago', PREPAGO: 'Prepago' });
 const formatEnum = (map, value) => !value ? '—' : map[value] || (String(value).charAt(0).toUpperCase() + String(value).slice(1).toLowerCase());
 const formatFecha = value => value ? tableDate(value).label : '—';
-const formatPlanTarifa = venta => {
-  const nombre = venta?.nombrePlan || '—';
-  if (!venta?.precioPlan || /s\/\s*\d/i.test(nombre)) return nombre;
-  return `${nombre} · S/ ${Number(venta.precioPlan).toFixed(2)}`;
-};
 
 const DETAIL_FIELD_LIMITS = Object.freeze({
   clienteNombre: 200,
@@ -288,7 +283,6 @@ export function DetalleOrdenPage() {
             <dt>Fecha de entrega</dt><dd className="venta-readonly-num">{formatFecha(form.fechaEntrega)}</dd>
             <dt>Franja horaria</dt><dd className={form.franjaHoraria ? '' : 'venta-readonly-empty'}>{form.franjaHoraria || '—'}</dd>
           </dl></div></>}</>}
-        {tab === 'Cobranza' && <><h2>Cobranza y primer pago</h2><div className="venta-detail-section"><dl><dt>Estado del primer pago</dt><dd className="venta-status-badge">{venta.pagoConfirmadoManual || venta.pagoConfirmadoOperador ? 'Pago confirmado' : 'Sin confirmación'}</dd><dt>Fecha de primer pago</dt><dd>{venta.fechaPrimerPago || '—'}</dd><dt>Plan / Tarifa</dt><dd>{formatPlanTarifa(venta)}</dd><dt>Última actualización</dt><dd>{venta.fechaActualizacion ? dates(venta.fechaActualizacion) : '—'}</dd></dl>{field('observaciones', 'Observaciones', undefined, { type: 'textarea' })}</div>{hasCapability(user,'cobranzas:leer') && <div className="venta-detail-section"><h3>Acceso a ticket de cobranza</h3><CrmButton onClick={() => openRelated('collections',{venta:venta.id})}>Ver ticket en Cobranzas</CrmButton></div>}</>}
       </section>
       <aside className="venta-detail-card venta-activity"><h2>Actividad</h2>{canEdit && !isRestMode && <><CrmTextarea aria-label="Escribe una actualización" placeholder="Escribe una actualización..." maxLength={2000} value={comment} onChange={e => setComment(e.target.value)} disabled={busy||!canEdit} /><CrmButton primary className="venta-publish" disabled={!canEdit || !comment.trim() || busy} onClick={publish}>Publicar</CrmButton></>}
         <div className="venta-activity-tabs">{['Todo', 'Comentarios', 'Cambios'].map(t => <button type="button" key={t} className={activityFilter === t ? 'is-active' : ''} onClick={() => setActivityFilter(t)}>{t}</button>)}</div>

@@ -44,7 +44,6 @@ export const TAB_FIELDS = {
   Cliente: ['clienteNombre', 'clienteTipoDocumento', 'clienteNumeroDocumento', 'clienteTelefono', 'clienteCorreo'],
   Venta: ['operacion', 'planId', 'modalidad', 'operadorCedente', 'telefonoPortar'],
   Dirección: ['departamento', 'provincia', 'distrito', 'direccionEntrega', 'referenciaEntrega', 'fechaEntrega', 'franjaHoraria'],
-  Cobranza: ['observaciones'],
 };
 
 /**

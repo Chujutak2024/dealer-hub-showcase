@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { CrmFormDialog } from './CrmFormDialog.jsx';
 import { CrmButton } from '../atoms/CrmButton.jsx';
 import { CrmInput, CrmTextarea } from '../fields/CrmFields.jsx';
@@ -10,8 +10,6 @@ import {
   isOtherReasonOption,
   buildAutoComment,
 } from './statusChangeDialogModel.js';
-
-export { STATUS_DIALOG_TONES, DEFAULT_PRECISION_OPTIONS, isOtherReasonOption, buildAutoComment };
 
 /**
  * Modal global reutilizable para cambios de estado que requieren motivo, comentario opcional/obligatorio o fecha.
@@ -48,14 +46,18 @@ export function CrmStatusChangeDialog({
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
 
-  useEffect(() => {
+  // Re-sync local fields when the incoming initial values change (adjust state during render, no effect).
+  const initialKey = JSON.stringify([initialValues?.code, initialValues?.detail, initialValues?.date, initialValues?.precision]);
+  const [syncedKey, setSyncedKey] = useState(initialKey);
+  if (syncedKey !== initialKey) {
+    setSyncedKey(initialKey);
     if (initialValues) {
       if (initialValues.code !== undefined) setCode(initialValues.code);
       if (initialValues.detail !== undefined) setDetail(initialValues.detail);
       if (initialValues.date !== undefined) setDate(initialValues.date);
       if (initialValues.precision !== undefined) setPrecision(initialValues.precision);
     }
-  }, [initialValues?.code, initialValues?.detail, initialValues?.date, initialValues?.precision]);
+  }
 
   const normalizedOptions = options.map(item => ({
     ...item,
